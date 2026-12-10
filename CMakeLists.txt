@@ -14,6 +14,7 @@ add_executable(tessera
     src/main.cpp
     src/Document.cpp
     src/TabManager.cpp
+    src/FileSystemModel.cpp
     src/Theme.cpp
     src/FileManager.cpp
     src/RecentFiles.cpp

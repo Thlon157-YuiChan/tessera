@@ -41,47 +41,10 @@ ApplicationWindow {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
 
-        StackView {
-            id: stack
+        Loader {
+            id: contentLoader
             anchors.fill: parent
-            initialItem: startScreenComponent
-
-            pushEnter: Transition {
-                PropertyAnimation {
-                    property: "x"
-                    from: window.width
-                    to: 0
-                    duration: 250
-                    easing.type: Easing.OutCubic
-                }
-            }
-            pushExit: Transition {
-                PropertyAnimation {
-                    property: "x"
-                    from: 0
-                    to: -window.width
-                    duration: 250
-                    easing.type: Easing.OutCubic
-                }
-            }
-            popEnter: Transition {
-                PropertyAnimation {
-                    property: "x"
-                    from: -window.width
-                    to: 0
-                    duration: 250
-                    easing.type: Easing.OutCubic
-                }
-            }
-            popExit: Transition {
-                PropertyAnimation {
-                    property: "x"
-                    from: 0
-                    to: window.width
-                    duration: 250
-                    easing.type: Easing.OutCubic
-                }
-            }
+            sourceComponent: document.isHomeTab ? startScreenComponent : editorScreenComponent
         }
     }
 
@@ -194,18 +157,17 @@ ApplicationWindow {
         StartScreen {
             onNewFileRequested: {
                 document.newTab();
-                stack.push(editorScreenComponent);
             }
             onOpenFileRequested: {
                 var path = fileManager.openDialog();
                 if (path) {
                     var content = fileManager.readFile(path);
                     if (fileManager.lastReadOk) {
+                        document.newTab();
                         document.setText(content);
                         document.setFilePath(path);
                         document.setModified(false);
                         recentFiles.add(path);
-                        stack.push(editorScreenComponent);
                     } else {
                         openErrorDialog.open();
                     }
@@ -214,11 +176,11 @@ ApplicationWindow {
             onOpenRecentRequested: function(path) {
                 var content = fileManager.readFile(path);
                 if (fileManager.lastReadOk) {
+                    document.newTab();
                     document.setText(content);
                     document.setFilePath(path);
                     document.setModified(false);
                     recentFiles.add(path);
-                    stack.push(editorScreenComponent);
                 } else {
                     recentFiles.remove(path);
                     openErrorDialog.open();
@@ -230,7 +192,7 @@ ApplicationWindow {
     Component {
         id: editorScreenComponent
         EditorScreen {
-            onBackConfirmed: stack.pop()
+            onBackConfirmed: document.currentIndex = 0
         }
     }
 }

@@ -291,10 +291,15 @@ Item {
             }
         }
 
-        // テキスト編集領域
-        ScrollView {
+        // テキスト編集領域 + ディレクトリツリー
+        RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
+            spacing: 0
+
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
 
             TextArea {
                 id: textArea
@@ -320,6 +325,65 @@ Item {
                     function onTextChanged() {
                         if (textArea.text !== document.text)
                             textArea.text = document.text;
+                    }
+                }
+            }
+        }
+
+            // ディレクトリツリー（右側）
+            Rectangle {
+                Layout.preferredWidth: 220
+                Layout.fillHeight: true
+                color: theme.surfaceColor
+                border.color: theme.borderColor
+                border.width: 1
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    spacing: 0
+
+                    Text {
+                        text: qsTr("エクスプローラー")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        color: theme.textColor
+                        Layout.fillWidth: true
+                        Layout.margins: 8
+                    }
+
+                    TreeView {
+                        id: dirTree
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        model: fileSystem.model
+                        rootIndex: fileSystem.rootIndex()
+                        clip: true
+
+                        delegate: TreeViewDelegate {
+                            id: treeDelegate
+                            text: model.fileName || ""
+                            font.family: "M PLUS 1"
+                            font.weight: Font.Light
+                            font.pixelSize: 12
+
+                            onClicked: {
+                                if (!model.hasChildren) {
+                                    // Open file
+                                    var path = model.filePath;
+                                    if (path) {
+                                        var content = fileManager.readFile(path);
+                                        if (fileManager.lastReadOk) {
+                                            document.newTab();
+                                            document.setText(content);
+                                            document.setFilePath(path);
+                                            document.setModified(false);
+                                            recentFiles.add(path);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

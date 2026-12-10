@@ -15,6 +15,7 @@ class TabManager : public QObject
     Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentIndexChanged)
     Q_PROPERTY(int tabCount READ tabCount NOTIFY tabsChanged)
     Q_PROPERTY(QStringList tabTitles READ tabTitles NOTIFY tabsChanged)
+    Q_PROPERTY(bool isHomeTab READ isHomeTab NOTIFY currentIndexChanged)
 
 public:
     explicit TabManager(QObject *parent = nullptr);
@@ -34,6 +35,7 @@ public:
 
     int tabCount() const;
     QStringList tabTitles() const;
+    bool isHomeTab() const;
 
     Q_INVOKABLE void newTab();
     Q_INVOKABLE void closeTab(int index);
@@ -53,6 +55,8 @@ signals:
 private:
     void connectDocument(Document *doc);
     void disconnectDocument(Document *doc);
+    void ensureHomeTab();
     QVector<Document *> m_documents;
-    int m_currentIndex = -1;
+    int m_currentIndex = 0;
+    bool m_hasHomeTab = false;
 };

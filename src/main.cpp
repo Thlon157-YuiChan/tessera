@@ -4,6 +4,7 @@
 
 #include "Document.h"
 #include "TabManager.h"
+#include "FileSystemModel.h"
 #include "Theme.h"
 #include "FileManager.h"
 #include "RecentFiles.h"
@@ -18,12 +19,14 @@ int main(int argc, char *argv[])
 
     TabManager tabManager;
     Theme theme;
+    FileSystemModel fileSystemModel;
     FileManager fileManager;
     RecentFiles recentFiles;
 
     qmlRegisterType<SyntaxHighlighter>("Tessera", 1, 0, "SyntaxHighlighter");
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("document", &tabManager);
+    engine.rootContext()->setContextProperty("fileSystem", &fileSystemModel);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("fileManager", &fileManager);
     engine.rootContext()->setContextProperty("recentFiles", &recentFiles);

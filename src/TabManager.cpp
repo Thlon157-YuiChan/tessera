@@ -4,27 +4,37 @@
 TabManager::TabManager(QObject *parent)
     : QObject(parent)
 {
-    newTab();
+    // Home tab is always first
+    m_documents.append(nullptr);
+    m_hasHomeTab = true;
+    m_currentIndex = 0;
 }
 
 TabManager::~TabManager()
 {
-    for (Document *doc : m_documents)
-        delete doc;
+    for (Document *doc : m_documents) {
+        if (doc)
+            delete doc;
+    }
 }
 
 Document *TabManager::currentDocument() const
 {
-    if (m_currentIndex >= 0 && m_currentIndex < m_documents.size())
+    if (m_currentIndex > 0 && m_currentIndex < m_documents.size())
         return m_documents[m_currentIndex];
     return nullptr;
 }
 
 Document *TabManager::documentAt(int index) const
 {
-    if (index >= 0 && index < m_documents.size())
+    if (index > 0 && index < m_documents.size())
         return m_documents[index];
     return nullptr;
+}
+
+bool TabManager::isHomeTab() const
+{
+    return m_currentIndex == 0;
 }
 
 QString TabManager::text() const
@@ -91,7 +101,10 @@ int TabManager::tabCount() const
 QStringList TabManager::tabTitles() const
 {
     QStringList titles;
-    for (Document *doc : m_documents) {
+    // Home tab
+    titles.append("Home");
+    for (int i = 1; i < m_documents.size(); i++) {
+        Document *doc = m_documents[i];
         QString t = doc->filePath();
         if (t.isEmpty())
             t = "Untitled";
@@ -109,11 +122,7 @@ void TabManager::newTab()
     Document *doc = new Document(this);
     connectDocument(doc);
     m_documents.append(doc);
-    int newIndex = m_documents.size() - 1;
-    if (m_currentIndex < 0)
-        m_currentIndex = 0;
-    else
-        m_currentIndex = newIndex;
+    m_currentIndex = m_documents.size() - 1;
     emit tabsChanged();
     emit currentIndexChanged();
     emit textChanged();
@@ -123,17 +132,9 @@ void TabManager::newTab()
 
 void TabManager::closeTab(int index)
 {
-    if (index < 0 || index >= m_documents.size())
+    // Can't close home tab
+    if (index <= 0 || index >= m_documents.size())
         return;
-    if (m_documents.size() == 1) {
-        // Don't close last tab, just clear it
-        m_documents[0]->clear();
-        emit tabsChanged();
-        emit textChanged();
-        emit filePathChanged();
-        emit modifiedChanged();
-        return;
-    }
     Document *doc = m_documents[index];
     disconnectDocument(doc);
     m_documents.remove(index);
@@ -144,6 +145,9 @@ void TabManager::closeTab(int index)
     else if (m_currentIndex > index)
         m_currentIndex--;
 
+    if (m_currentIndex < 0)
+        m_currentIndex = 0;
+
     emit tabsChanged();
     emit currentIndexChanged();
     emit textChanged();
@@ -151,16 +155,16 @@ void TabManager::closeTab(int index)
     emit modifiedChanged();
 }
 
+void TabManager::closeCurrentTab()
+{
+    closeTab(m_currentIndex);
+}
+
 void TabManager::clearCurrent()
 {
     Document *doc = currentDocument();
     if (doc)
         doc->clear();
-}
-
-void TabManager::closeCurrentTab()
-{
-    closeTab(m_currentIndex);
 }
 
 void TabManager::connectDocument(Document *doc)
