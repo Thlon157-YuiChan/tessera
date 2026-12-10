@@ -360,24 +360,59 @@ Item {
                         rootIndex: fileSystem.rootIndex()
                         clip: true
 
-                        delegate: TreeViewDelegate {
+                        delegate: Item {
                             id: treeDelegate
-                            text: model.fileName || ""
-                            font.family: "M PLUS 1"
-                            font.weight: Font.Light
-                            font.pixelSize: 12
+                            implicitWidth: treeLabel.implicitWidth + 20
+                            implicitHeight: 24
 
-                            onClicked: {
-                                var path = model.filePath;
-                                if (path && !fileSystem.isDirectory(path)) {
-                                    // Open file
-                                    var content = fileManager.readFile(path);
-                                    if (fileManager.lastReadOk) {
-                                        document.newTab();
-                                        document.setText(content);
-                                        document.setFilePath(path);
-                                        document.setModified(false);
-                                        recentFiles.add(path);
+                            required property int depth
+                            required property bool hasChildren
+                            required property bool expanded
+                            required property int row
+
+                            Row {
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.left: parent.left
+                                anchors.leftMargin: depth * 16 + 4
+                                spacing: 4
+
+                                Text {
+                                    text: hasChildren ? (expanded ? "▼" : "▶") : "  "
+                                    font.pixelSize: 10
+                                    color: theme.textColor
+                                    visible: hasChildren || true
+                                }
+
+                                Text {
+                                    id: treeLabel
+                                    text: model.fileName || model.display || ""
+                                    font.family: "M PLUS 1"
+                                    font.weight: Font.Light
+                                    font.pixelSize: 12
+                                    color: theme.textColor
+                                    elide: Text.ElideRight
+                                }
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                onClicked: {
+                                    if (hasChildren) {
+                                        if (expanded)
+                                            dirTree.collapse(index);
+                                        else
+                                            dirTree.expand(index);
+                                    }
+                                    var path = model.filePath;
+                                    if (path && !fileSystem.isDirectory(path)) {
+                                        var content = fileManager.readFile(path);
+                                        if (fileManager.lastReadOk) {
+                                            document.newTab();
+                                            document.setText(content);
+                                            document.setFilePath(path);
+                                            document.setModified(false);
+                                            recentFiles.add(path);
+                                        }
                                     }
                                 }
                             }
