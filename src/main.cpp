@@ -6,6 +6,8 @@
 #include "Theme.h"
 #include "FileManager.h"
 #include "RecentFiles.h"
+#include "SyntaxHighlighter.h"
+#include <QQmlEngine>
 
 int main(int argc, char *argv[])
 {
@@ -18,6 +20,7 @@ int main(int argc, char *argv[])
     FileManager fileManager;
     RecentFiles recentFiles;
 
+    qmlRegisterType<SyntaxHighlighter>("Tessera", 1, 0, "SyntaxHighlighter");
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("document", &document);
     engine.rootContext()->setContextProperty("theme", &theme);

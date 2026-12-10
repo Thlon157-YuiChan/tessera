@@ -16,6 +16,7 @@ add_executable(tessera
     src/Theme.cpp
     src/FileManager.cpp
     src/RecentFiles.cpp
+    src/SyntaxHighlighter.cpp
     resources/resources.qrc
 )
 

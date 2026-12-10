@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Tessera 1.0
 
 Item {
     id: root
@@ -99,6 +100,27 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: theme.backgroundColor
+    }
+
+    SyntaxHighlighter {
+        id: highlighter
+    }
+
+    // Connect highlighter to TextArea document and set language
+    function updateHighlighter() {
+        if (textArea.textDocument) {
+            highlighter.document = textArea.textDocument.textDocument;
+        }
+        highlighter.language = detectLanguage(document.filePath);
+    }
+
+    function detectLanguage(path) {
+        if (!path) return "plain";
+        var ext = path.split('.').pop().toLowerCase();
+        if (ext === "cpp" || ext === "h" || ext === "cc" || ext === "cxx") return "cpp";
+        if (ext === "qml") return "qml";
+        if (ext === "py") return "python";
+        return "plain";
     }
 
     Shortcut {
@@ -280,7 +302,10 @@ Item {
                 font.pixelSize: 14
                 color: theme.textColor
                 background: Rectangle { color: theme.backgroundColor }
-                Component.onCompleted: text = document.text
+                Component.onCompleted: {
+                    text = document.text;
+                    updateHighlighter();
+                }
                 onTextChanged: {
                     if (text !== document.text) {
                         document.setText(text);
@@ -289,6 +314,9 @@ Item {
                 }
                 Connections {
                     target: document
+                    function onFilePathChanged() {
+                        updateHighlighter();
+                    }
                     function onTextChanged() {
                         if (textArea.text !== document.text)
                             textArea.text = document.text;
