@@ -413,7 +413,9 @@ Item {
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.left
+                                anchors.right: parent.right
                                 anchors.leftMargin: depth * 16 + 4
+                                anchors.rightMargin: 4
                                 spacing: 4
 
                                 Text {
@@ -431,7 +433,6 @@ Item {
                                     font.pixelSize: 12
                                     color: theme.textColor
                                     elide: Text.ElideRight
-                                    width: parent ? parent.width - 24 : 180
                                 }
                             }
 
