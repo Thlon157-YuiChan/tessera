@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Window
 
 ApplicationWindow {
     id: window
@@ -7,6 +8,7 @@ ApplicationWindow {
     height: 600
     visible: true
     title: document.filePath ? document.filePath : "Tessera"
+    flags: Qt.Window | Qt.FramelessWindowHint
 
     color: theme.backgroundColor
 
@@ -21,11 +23,147 @@ ApplicationWindow {
         }
     }
 
+    // Title bar
+    TitleBar {
+        id: titleBar
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        title: window.title
+        window: window
+    }
+
+    // Content area (below title bar)
+    Item {
+        id: contentArea
+        anchors.top: titleBar.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+
+        StackView {
+            id: stack
+            anchors.fill: parent
+            initialItem: startScreenComponent
+
+            pushEnter: Transition {
+                PropertyAnimation {
+                    property: "x"
+                    from: window.width
+                    to: 0
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
+            pushExit: Transition {
+                PropertyAnimation {
+                    property: "x"
+                    from: 0
+                    to: -window.width
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
+            popEnter: Transition {
+                PropertyAnimation {
+                    property: "x"
+                    from: -window.width
+                    to: 0
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
+            popExit: Transition {
+                PropertyAnimation {
+                    property: "x"
+                    from: 0
+                    to: window.width
+                    duration: 250
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
+    }
+
+    // Resize handles for frameless window
+    // Top
+    MouseArea {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 4
+        cursorShape: Qt.SizeVerCursor
+        onPressed: if (window) window.startSystemResize(Qt.TopEdge)
+    }
+    // Bottom
+    MouseArea {
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 4
+        cursorShape: Qt.SizeVerCursor
+        onPressed: if (window) window.startSystemResize(Qt.BottomEdge)
+    }
+    // Left
+    MouseArea {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 4
+        cursorShape: Qt.SizeHorCursor
+        onPressed: if (window) window.startSystemResize(Qt.LeftEdge)
+    }
+    // Right
+    MouseArea {
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: 4
+        cursorShape: Qt.SizeHorCursor
+        onPressed: if (window) window.startSystemResize(Qt.RightEdge)
+    }
+    // Top-left corner
+    MouseArea {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        width: 8
+        height: 8
+        cursorShape: Qt.SizeFDiagCursor
+        onPressed: if (window) window.startSystemResize(Qt.TopEdge | Qt.LeftEdge)
+    }
+    // Top-right corner
+    MouseArea {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        width: 8
+        height: 8
+        cursorShape: Qt.SizeBDiagCursor
+        onPressed: if (window) window.startSystemResize(Qt.TopEdge | Qt.RightEdge)
+    }
+    // Bottom-left corner
+    MouseArea {
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        width: 8
+        height: 8
+        cursorShape: Qt.SizeBDiagCursor
+        onPressed: if (window) window.startSystemResize(Qt.BottomEdge | Qt.LeftEdge)
+    }
+    // Bottom-right corner
+    MouseArea {
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        width: 8
+        height: 8
+        cursorShape: Qt.SizeFDiagCursor
+        onPressed: if (window) window.startSystemResize(Qt.BottomEdge | Qt.RightEdge)
+    }
+
     Dialog {
-        width: 320
-        height: 160
         id: closeConfirmDialog
         title: qsTr("未保存の変更")
+        width: 320
+        height: 160
         standardButtons: Dialog.Yes | Dialog.No
         Label {
             text: qsTr("未保存の変更があります。破棄して閉じますか？")
@@ -39,58 +177,15 @@ ApplicationWindow {
     }
 
     Dialog {
-        width: 320
-        height: 160
         id: openErrorDialog
         title: qsTr("開くエラー")
+        width: 320
+        height: 160
         standardButtons: Dialog.Ok
         Label {
             text: qsTr("ファイルの読み込みに失敗しました。")
             font.family: "M PLUS 1"
             font.weight: Font.Light
-        }
-    }
-
-    StackView {
-        id: stack
-        anchors.fill: parent
-        initialItem: startScreenComponent
-
-        pushEnter: Transition {
-            PropertyAnimation {
-                property: "x"
-                from: window.width
-                to: 0
-                duration: 250
-                easing.type: Easing.OutCubic
-            }
-        }
-        pushExit: Transition {
-            PropertyAnimation {
-                property: "x"
-                from: 0
-                to: -window.width
-                duration: 250
-                easing.type: Easing.OutCubic
-            }
-        }
-        popEnter: Transition {
-            PropertyAnimation {
-                property: "x"
-                from: -window.width
-                to: 0
-                duration: 250
-                easing.type: Easing.OutCubic
-            }
-        }
-        popExit: Transition {
-            PropertyAnimation {
-                property: "x"
-                from: 0
-                to: window.width
-                duration: 250
-                easing.type: Easing.OutCubic
-            }
         }
     }
 
