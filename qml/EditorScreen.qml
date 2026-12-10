@@ -9,6 +9,7 @@ Item {
     signal backConfirmed()
 
     property int explorerWidth: 220
+    property bool explorerVisible: document.filePath !== ""
 
     Shortcut {
         sequence: "Ctrl+/"
@@ -423,7 +424,8 @@ Item {
 
             // スプリッター（幅変更用）
             Rectangle {
-                width: 4
+                width: explorerVisible ? 4 : 0
+                visible: explorerVisible
                 Layout.fillHeight: true
                 color: splitterMouse.containsMouse ? theme.accentColor : theme.borderColor
                 MouseArea {
@@ -449,10 +451,9 @@ Item {
 
             // ディレクトリツリー（右側）
             Rectangle {
-                Layout.preferredWidth: explorerWidth
+                Layout.preferredWidth: explorerVisible ? explorerWidth : 0
+                visible: explorerVisible
                 Layout.fillHeight: true
-                Layout.minimumWidth: 120
-                Layout.maximumWidth: 400
                 color: theme.surfaceColor
                 border.color: theme.borderColor
                 border.width: 1
