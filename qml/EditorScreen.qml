@@ -53,12 +53,11 @@ Item {
         var term = searchField.text;
         if (!term) return;
         var text = document.text;
-        var start = textArea.selectionEnd > 0 ? textArea.selectionEnd : textArea.cursorPosition;
+        var start = textArea.selectionEnd > 0 ? textArea.selectionEnd : Math.max(0, textArea.cursorPosition);
         var idx = text.indexOf(term, start);
         if (idx < 0) idx = text.indexOf(term, 0);  // wrap around
         if (idx >= 0) {
             textArea.select(idx, idx + term.length);
-            textArea.cursorPosition = idx + term.length;
         }
     }
 
@@ -71,7 +70,6 @@ Item {
         if (idx < 0) idx = text.lastIndexOf(term, text.length);  // wrap around
         if (idx >= 0) {
             textArea.select(idx, idx + term.length);
-            textArea.cursorPosition = idx;
         }
     }
 
@@ -82,9 +80,10 @@ Item {
         if (textArea.selectedText === term) {
             var start = textArea.selectionStart;
             var end = textArea.selectionEnd;
-            var newText = document.text.substring(0, start) + replacement + document.text.substring(end);
-            document.setText(newText);
-            textArea.select(start, start + replacement.length);
+            if (start >= 0 && end >= 0) {
+                var newText = document.text.substring(0, start) + replacement + document.text.substring(end);
+                document.setText(newText);
+            }
         }
         findNext();
     }
