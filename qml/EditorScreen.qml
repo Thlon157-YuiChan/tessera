@@ -380,12 +380,15 @@ Item {
                         color: theme.textColor
                         Layout.fillWidth: true
                         Layout.margins: 8
+                        elide: Text.ElideRight
+                        wrapMode: Text.NoWrap
                     }
 
                     ScrollView {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         clip: true
+                        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
                     TreeView {
                         id: dirTree
@@ -399,7 +402,7 @@ Item {
 
                         delegate: Item {
                             id: treeDelegate
-                            implicitWidth: 220
+                            implicitWidth: parent ? parent.width : 220
                             implicitHeight: 24
 
                             required property int depth
@@ -428,6 +431,7 @@ Item {
                                     font.pixelSize: 12
                                     color: theme.textColor
                                     elide: Text.ElideRight
+                                    width: parent ? parent.width - 24 : 180
                                 }
                             }
 
