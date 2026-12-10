@@ -7,9 +7,63 @@ Item {
 
     signal backConfirmed()
 
+    // Search/replace functions
+    function findNext() {
+        var term = searchField.text;
+        if (!term) return;
+        var text = document.text;
+        var start = textArea.selectionEnd > 0 ? textArea.selectionEnd : textArea.cursorPosition;
+        var idx = text.indexOf(term, start);
+        if (idx < 0) idx = text.indexOf(term, 0);  // wrap around
+        if (idx >= 0) {
+            textArea.select(idx, idx + term.length);
+            textArea.cursorPosition = idx + term.length;
+        }
+    }
+
+    function findPrev() {
+        var term = searchField.text;
+        if (!term) return;
+        var text = document.text;
+        var start = textArea.selectionStart > 0 ? textArea.selectionStart - 1 : text.length;
+        var idx = text.lastIndexOf(term, start);
+        if (idx < 0) idx = text.lastIndexOf(term, text.length);  // wrap around
+        if (idx >= 0) {
+            textArea.select(idx, idx + term.length);
+            textArea.cursorPosition = idx;
+        }
+    }
+
+    function replaceOne() {
+        var term = searchField.text;
+        var replacement = replaceField.text;
+        if (!term) return;
+        if (textArea.selectedText === term) {
+            var start = textArea.selectionStart;
+            var end = textArea.selectionEnd;
+            var newText = document.text.substring(0, start) + replacement + document.text.substring(end);
+            document.setText(newText);
+            textArea.select(start, start + replacement.length);
+        }
+        findNext();
+    }
+
+    function replaceAll() {
+        var term = searchField.text;
+        var replacement = replaceField.text;
+        if (!term) return;
+        var newText = document.text.split(term).join(replacement);
+        document.setText(newText);
+    }
+
     Rectangle {
         anchors.fill: parent
         color: theme.backgroundColor
+    }
+
+    Shortcut {
+        sequence: "Ctrl+F"
+        onActivated: searchPanel.searchVisible = true
     }
 
     ColumnLayout {
@@ -42,6 +96,97 @@ Item {
                 font.weight: Font.Light
                 font.pixelSize: 14
                 color: theme.accentColor
+            }
+        }
+
+        // 検索/置換パネル
+        Rectangle {
+            id: searchPanel
+            Layout.fillWidth: true
+            height: searchVisible ? 72 : 0
+            visible: searchVisible
+            color: theme.surfaceColor
+            clip: true
+
+            property bool searchVisible: false
+
+            Behavior on height {
+                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+            }
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 8
+                spacing: 4
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+
+                    TextField {
+                        id: searchField
+                        Layout.fillWidth: true
+                        placeholderText: qsTr("検索")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onAccepted: findNext()
+                    }
+
+                    Button {
+                        text: qsTr("次へ")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onClicked: findNext()
+                    }
+
+                    Button {
+                        text: qsTr("前へ")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onClicked: findPrev()
+                    }
+
+                    Button {
+                        text: qsTr("閉じる")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onClicked: searchPanel.searchVisible = false
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+
+                    TextField {
+                        id: replaceField
+                        Layout.fillWidth: true
+                        placeholderText: qsTr("置換")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                    }
+
+                    Button {
+                        text: qsTr("置換")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onClicked: replaceOne()
+                    }
+
+                    Button {
+                        text: qsTr("全置換")
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 12
+                        onClicked: replaceAll()
+                    }
+                }
             }
         }
 
