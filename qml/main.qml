@@ -33,21 +33,6 @@ ApplicationWindow {
         window: window
     }
 
-    Dialog {
-        id: tabCloseDialog
-        property int tabIndex: -1
-        title: qsTr("未保存の変更")
-        width: 320
-        height: 160
-        standardButtons: Dialog.Yes | Dialog.No
-        Label {
-            text: qsTr("未保存の変更があります。破棄して閉じますか？")
-            font.family: "M PLUS 1"
-            font.weight: Font.Light
-        }
-        onAccepted: document.closeTab(tabCloseDialog.tabIndex)
-    }
-
     // Content area (below title bar)
     Item {
         id: contentArea
@@ -56,85 +41,9 @@ ApplicationWindow {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
 
-        // Custom tab bar (avoids KDE style issues with TabButton)
-        Rectangle {
-            id: tabBar
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: 32
-            color: theme.surfaceColor
-
-            Row {
-                anchors.fill: parent
-                anchors.leftMargin: 4
-                spacing: 2
-
-                Repeater {
-                    model: document.tabTitles
-                    Rectangle {
-                        width: tabText.implicitWidth + 24
-                        height: 28
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: document.currentIndex === index ? theme.backgroundColor : "transparent"
-                        border.color: theme.borderColor
-                        border.width: 1
-                        radius: 0
-
-                        Text {
-                            id: tabText
-                            anchors.centerIn: parent
-                            anchors.horizontalCenterOffset: -8
-                            text: modelData
-                            font.family: "M PLUS 1"
-                            font.weight: Font.Light
-                            font.pixelSize: 12
-                            color: theme.textColor
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: document.currentIndex = index
-                            onDoubleClicked: {
-                                if (document.modified && document.currentIndex === index) {
-                                    tabCloseDialog.tabIndex = index;
-                                    tabCloseDialog.open();
-                                } else {
-                                    document.closeTab(index);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Rectangle {
-                    width: 28
-                    height: 28
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: "transparent"
-                    border.color: theme.borderColor
-                    border.width: 1
-                    radius: 0
-                    Text {
-                        anchors.centerIn: parent
-                        text: "+"
-                        font.pixelSize: 16
-                        color: theme.textColor
-                    }
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: document.newTab()
-                    }
-                }
-            }
-        }
-
         StackView {
             id: stack
-            anchors.top: tabBar.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            anchors.fill: parent
             initialItem: startScreenComponent
 
             pushEnter: Transition {
