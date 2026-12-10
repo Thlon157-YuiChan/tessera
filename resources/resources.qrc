@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>../qml/main.qml</file>
+        <file>../qml/StartScreen.qml</file>
+        <file>../qml/EditorScreen.qml</file>
+        <file>../qml/TitleBar.qml</file>
+        <file>../qml/components/Tile.qml</file>
+    </qresource>
+</RCC>
