@@ -109,7 +109,7 @@ Item {
     // Connect highlighter to TextArea document and set language
     function updateHighlighter() {
         if (textArea.textDocument) {
-            highlighter.document = textArea.textDocument.textDocument;
+            highlighter.setDocument(textArea.textDocument.textDocument);
         }
         highlighter.language = detectLanguage(document.filePath);
     }
