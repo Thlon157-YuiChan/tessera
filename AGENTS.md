@@ -102,7 +102,7 @@ tessera/
 - **Search/replace panel**: Ctrl+F, find next/prev, replace/replace-all.
 - **Command bar**: Ctrl+/ toggles bottom bar. Commands: theme, save, new, search, close.
 - **Syntax highlighting**: C++, QML, Python. Auto-detected from file extension.
-- **Tab management**: Multiple files in tabs. Custom tab bar (avoids KDE style issues). Middle-click/double-click closes tab.
+- **Tab management**: Multiple files in tabs. Tabs are embedded in the title bar (browser-style). Double-click closes tab. Custom tab bar (avoids KDE style issues).
 
 ## Non-Goals (Do Not Implement)
 
