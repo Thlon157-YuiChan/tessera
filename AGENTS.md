@@ -45,7 +45,8 @@ tessera/
 │   ├── Theme.h/.cpp          # Centralized design tokens (colors)
 │   ├── FileManager.h/.cpp    # File I/O + native dialogs
 │   ├── RecentFiles.h/.cpp    # Persisted recent file list (QSettings)
-│   └── SyntaxHighlighter.h/.cpp  # QSyntaxHighlighter (C++, QML, Python)
+│   ├── SyntaxHighlighter.h/.cpp  # QSyntaxHighlighter (C++, QML, Python)
+│   └── FileSystemModel.h/.cpp    # QFileSystemModel wrapper for directory tree
 ├── qml/
 │   ├── main.qml         # ApplicationWindow + StackView transitions
 │   ├── StartScreen.qml  # Tile grid menu
@@ -102,7 +103,8 @@ tessera/
 - **Search/replace panel**: Ctrl+F, find next/prev, replace/replace-all.
 - **Command bar**: Ctrl+/ toggles bottom bar. Commands: theme, save, new, search, close.
 - **Syntax highlighting**: C++, QML, Python. Auto-detected from file extension.
-- **Tab management**: Multiple files in tabs. Tabs are embedded in the title bar (browser-style). Double-click closes tab. Custom tab bar (avoids KDE style issues).
+- **Tab management**: Multiple files in tabs. Tabs are embedded in the title bar (browser-style). Double-click closes tab. First tab is always "Home" (start screen, cannot be closed).
+- **Directory tree**: File explorer sidebar on the right side of the editor. Click files to open in new tab. Uses QFileSystemModel.
 
 ## Non-Goals (Do Not Implement)
 
