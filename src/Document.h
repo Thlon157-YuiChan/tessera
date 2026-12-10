@@ -14,13 +14,13 @@ public:
     explicit Document(QObject *parent = nullptr);
 
     QString text() const;
-    void setText(const QString &text);
+    Q_INVOKABLE void setText(const QString &text);
 
     QString filePath() const;
-    void setFilePath(const QString &path);
+    Q_INVOKABLE void setFilePath(const QString &path);
 
     bool modified() const;
-    void setModified(bool modified);
+    Q_INVOKABLE void setModified(bool modified);
 
     Q_INVOKABLE void clear();
 

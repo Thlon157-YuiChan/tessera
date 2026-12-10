@@ -83,6 +83,7 @@ tessera/
 
 - **qrc paths**: Resources are at repo root (`qml/`, not `resources/qml/`). The qrc uses `../qml/...` relative paths.
 - **QML ↔ C++ interop**: QML cannot pass pointers or reference parameters. Use properties (e.g., `lastReadOk`) instead of `bool *ok` out-params.
+- **Q_INVOKABLE**: C++ methods called directly from QML (e.g., `document.setText()`) must be marked `Q_INVOKABLE`. Property setters alone are not callable as methods from QML.
 - **Font family name**: "M PLUS 1" (with spaces) and "M PLUS 1 Code". Qt resolves via fontconfig.
 - **TextArea sync**: Direct `text: document.text` binding breaks on user input. Use the Connections pattern in EditorScreen.qml.
 - **Window close**: `allowClose` flag prevents re-triggering close confirmation. Set it before calling `window.close()`.
