@@ -463,7 +463,7 @@ Item {
                     spacing: 0
 
                     Text {
-                        text: fileSystem.homePath().split('/').pop() || qsTr("エクスプローラー")
+                        text: fileSystem.homePath()
                         font.family: "M PLUS 1"
                         font.weight: Font.Light
                         font.pixelSize: 12
