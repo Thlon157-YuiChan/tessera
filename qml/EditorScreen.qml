@@ -7,6 +7,46 @@ Item {
 
     signal backConfirmed()
 
+    Shortcut {
+        sequence: "Ctrl+/"
+        onActivated: {
+            commandBar.commandVisible = !commandBar.commandVisible;
+            if (commandBar.commandVisible)
+                commandField.forceActiveFocus();
+        }
+    }
+
+    function executeCommand(cmd) {
+        var parts = cmd.trim().split(/\s+/);
+        var action = parts[0].toLowerCase();
+        if (action === "theme") {
+            if (parts[1] === "dark") theme.applyTheme("Dark");
+            else if (parts[1] === "light") theme.applyTheme("Light");
+        } else if (action === "save") {
+            if (document.filePath) {
+                if (fileManager.writeFile(document.filePath, document.text))
+                    document.setModified(false);
+            } else {
+                var path = fileManager.saveDialog();
+                if (path && fileManager.writeFile(path, document.text)) {
+                    document.setFilePath(path);
+                    document.setModified(false);
+                    recentFiles.add(path);
+                }
+            }
+        } else if (action === "new") {
+            document.clear();
+        } else if (action === "search") {
+            searchPanel.searchVisible = true;
+            searchField.text = parts.slice(1).join(" ");
+            findNext();
+        } else if (action === "close") {
+            commandBar.commandVisible = false;
+        }
+        commandField.text = "";
+        commandBar.commandVisible = false;
+    }
+
     // Search/replace functions
     function findNext() {
         var term = searchField.text;
@@ -186,6 +226,45 @@ Item {
                         font.pixelSize: 12
                         onClicked: replaceAll()
                     }
+                }
+            }
+        }
+
+        // コマンドバー（下部、Ctrl+/ で出現）
+        Rectangle {
+            id: commandBar
+            Layout.fillWidth: true
+            height: commandVisible ? 40 : 0
+            visible: commandVisible
+            color: theme.surfaceColor
+            clip: true
+
+            property bool commandVisible: false
+
+            Behavior on height {
+                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+            }
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 8
+                spacing: 8
+
+                Text {
+                    text: ">"
+                    font.family: "M PLUS 1 Code"
+                    font.pixelSize: 14
+                    color: theme.accentColor
+                }
+
+                TextField {
+                    id: commandField
+                    Layout.fillWidth: true
+                    placeholderText: qsTr("コマンドを入力...")
+                    font.family: "M PLUS 1 Code"
+                    font.pixelSize: 12
+                    onAccepted: executeCommand(text)
+                    Keys.onEscapePressed: commandBar.commandVisible = false
                 }
             }
         }
