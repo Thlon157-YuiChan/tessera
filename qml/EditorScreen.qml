@@ -8,6 +8,8 @@ Item {
 
     signal backConfirmed()
 
+    property int explorerWidth: 220
+
     Shortcut {
         sequence: "Ctrl+/"
         onActivated: {
@@ -329,10 +331,38 @@ Item {
             }
         }
 
+            // スプリッター（幅変更用）
+            Rectangle {
+                width: 4
+                Layout.fillHeight: true
+                color: splitterMouse.containsMouse ? theme.accentColor : theme.borderColor
+                MouseArea {
+                    id: splitterMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.SizeHorCursor
+                    property int startX: 0
+                    property int startWidth: 0
+                    onPressed: {
+                        startX = mouseX;
+                        startWidth = explorerWidth;
+                    }
+                    onPositionChanged: {
+                        if (pressed) {
+                            var newWidth = startWidth - (mouseX - startX);
+                            if (newWidth >= 120 && newWidth <= 400)
+                                explorerWidth = newWidth;
+                        }
+                    }
+                }
+            }
+
             // ディレクトリツリー（右側）
             Rectangle {
-                Layout.preferredWidth: 220
+                Layout.preferredWidth: explorerWidth
                 Layout.fillHeight: true
+                Layout.minimumWidth: 120
+                Layout.maximumWidth: 400
                 color: theme.surfaceColor
                 border.color: theme.borderColor
                 border.width: 1
@@ -343,7 +373,7 @@ Item {
                     spacing: 0
 
                     Text {
-                        text: qsTr("エクスプローラー")
+                        text: fileSystem.homePath().split('/').pop() || qsTr("エクスプローラー")
                         font.family: "M PLUS 1"
                         font.weight: Font.Light
                         font.pixelSize: 12
