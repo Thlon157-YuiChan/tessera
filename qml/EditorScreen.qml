@@ -389,9 +389,54 @@ Item {
             Layout.fillHeight: true
             spacing: 0
 
+            // 行番号ガター
+            Rectangle {
+                id: lineGutter
+                Layout.preferredWidth: 40
+                Layout.fillHeight: true
+                color: theme.surfaceColor
+                border.color: theme.borderColor
+                border.width: 1
+                clip: true
+
+                property int lineCount: Math.max(1, document.text.split('\n').length)
+
+                Flickable {
+                    id: gutterFlick
+                    anchors.fill: parent
+                    contentHeight: lineGutter.lineCount * 20
+                    clip: true
+                    interactive: false
+                    contentY: textScrollView.contentItem.contentY
+
+                    Column {
+                        width: parent.width
+                        spacing: 0
+
+                        Repeater {
+                            model: lineGutter.lineCount
+                            Text {
+                                width: lineGutter.width
+                                height: 20
+                                text: (index + 1).toString()
+                                font.family: "M PLUS 1 Code"
+                                font.pixelSize: 12
+                                color: theme.secondaryTextColor
+                                horizontalAlignment: Text.AlignRight
+                                verticalAlignment: Text.AlignVCenter
+                                rightPadding: 6
+                            }
+                        }
+                    }
+                }
+            }
+
             ScrollView {
+                id: textScrollView
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                clip: true
+                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
             TextArea {
                 id: textArea
