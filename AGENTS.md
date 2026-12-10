@@ -39,10 +39,13 @@ tessera/
 ├── SPEC.md              # Requirements spec (Japanese)
 ├── AGENTS.md            # This file
 ├── src/
-│   ├── main.cpp         # Entry point, QML engine setup
-│   ├── Document.h/.cpp  # Single source of truth for editor state
-│   ├── Theme.h/.cpp     # Centralized design tokens (colors)
-│   └── FileManager.h/.cpp  # File I/O + native dialogs
+│   ├── main.cpp              # Entry point, QML engine setup
+│   ├── Document.h/.cpp       # Single editor state (text, filePath, modified)
+│   ├── TabManager.h/.cpp     # Multiple tab management, delegates to current doc
+│   ├── Theme.h/.cpp          # Centralized design tokens (colors)
+│   ├── FileManager.h/.cpp    # File I/O + native dialogs
+│   ├── RecentFiles.h/.cpp    # Persisted recent file list (QSettings)
+│   └── SyntaxHighlighter.h/.cpp  # QSyntaxHighlighter (C++, QML, Python)
 ├── qml/
 │   ├── main.qml         # ApplicationWindow + StackView transitions
 │   ├── StartScreen.qml  # Tile grid menu
@@ -60,7 +63,8 @@ tessera/
 ## Architecture
 
 - **QML is stateless.** All state lives in C++ (`Document`, `Theme`). QML binds to C++ via `Q_PROPERTY` and signals.
-- **`Document`** is the single source of truth: text content, file path, modified flag. Exposed to QML as context property `document`.
+- **`TabManager`** is exposed as `document` context property. It manages multiple `Document` instances and delegates text/filePath/modified to the current tab. QML uses `document.xxx` as before.
+- **`Document`** holds text content, file path, modified flag for a single tab.
 - **`Theme`** holds all color tokens as `Q_PROPERTY`. Theme switching calls `applyTheme(name)`, which replaces the entire palette. No bool toggle — any number of themes can be registered in `m_themes` map. Exposed as `theme`.
 - **`FileManager`** handles file read/write and native `QFileDialog`. Exposed as `fileManager`.
 - Screen transitions use `StackView` with 250ms horizontal slide (EaseOutCubic).
@@ -87,8 +91,18 @@ tessera/
 - **Font family name**: "M PLUS 1" (with spaces) and "M PLUS 1 Code". Qt resolves via fontconfig.
 - **TextArea sync**: Direct `text: document.text` binding breaks on user input. Use the Connections pattern in EditorScreen.qml.
 - **Window close**: `allowClose` flag prevents re-triggering close confirmation. Set it before calling `window.close()`.
-- **System decorations**: Title bar uses OS window frame (not frameless). Frameless is deferred to Phase 2.
+- **System decorations**: Frameless window now implemented (Phase 2a). Uses startSystemMove/startSystemResize.
+- **KDE TabButton**: KDE desktop style TabButton has issues with contentItem. Use custom tab bar implementation instead.
 - **Theme extensibility**: To add a theme, add an entry to `m_themes` in `Theme::registerDefaultThemes()`. No other changes needed.
+
+## Phase 2 Features (Implemented)
+
+- **Frameless window**: Custom title bar with drag, resize handles, min/max/close. Uses `startSystemMove`/`startSystemResize` for compositor-native behavior.
+- **Recent files**: Persisted via QSettings, max 10 entries. Shown in "最近" tile dialog.
+- **Search/replace panel**: Ctrl+F, find next/prev, replace/replace-all.
+- **Command bar**: Ctrl+/ toggles bottom bar. Commands: theme, save, new, search, close.
+- **Syntax highlighting**: C++, QML, Python. Auto-detected from file extension.
+- **Tab management**: Multiple files in tabs. Custom tab bar (avoids KDE style issues). Middle-click/double-click closes tab.
 
 ## Non-Goals (Do Not Implement)
 
