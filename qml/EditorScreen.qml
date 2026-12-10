@@ -366,6 +366,7 @@ Item {
                         rootIndex: fileSystem.rootIndex()
                         clip: true
                         reuseItems: false
+                        contentWidth: width
 
                         delegate: Item {
                             id: treeDelegate
