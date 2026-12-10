@@ -133,32 +133,122 @@ Item {
         anchors.fill: parent
         spacing: 0
 
-        // ファイル名表示
+        // ツールバー（ファイル名 + 操作ボタン）
         Rectangle {
             Layout.fillWidth: true
-            height: 32
+            height: 36
             color: theme.surfaceColor
 
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.left: parent.left
+            RowLayout {
+                anchors.fill: parent
                 anchors.leftMargin: 12
-                text: document.filePath ? document.filePath : "Tessera"
-                font.family: "M PLUS 1"
-                font.weight: Font.Light
-                font.pixelSize: 14
-                color: theme.textColor
-            }
+                anchors.rightMargin: 8
+                spacing: 4
 
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.right: parent.right
-                anchors.rightMargin: 12
-                text: document.modified ? qsTr("未保存") : ""
-                font.family: "M PLUS 1"
-                font.weight: Font.Light
-                font.pixelSize: 14
-                color: theme.accentColor
+                Text {
+                    text: document.filePath ? document.filePath.split('/').pop() : "Tessera"
+                    font.family: "M PLUS 1"
+                    font.weight: Font.Light
+                    font.pixelSize: 14
+                    color: theme.textColor
+                    Layout.fillWidth: true
+                    elide: Text.ElideMiddle
+                }
+
+                Text {
+                    text: document.modified ? qsTr("未保存") : ""
+                    font.family: "M PLUS 1"
+                    font.weight: Font.Light
+                    font.pixelSize: 12
+                    color: theme.accentColor
+                }
+
+                // 戻る
+                Rectangle {
+                    width: 28
+                    height: 28
+                    color: backMouse.containsMouse ? theme.backgroundColor : "transparent"
+                    radius: 0
+                    Text {
+                        anchors.centerIn: parent
+                        text: "←"
+                        font.pixelSize: 16
+                        color: theme.textColor
+                    }
+                    MouseArea {
+                        id: backMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            if (document.modified) {
+                                confirmDialog.open();
+                            } else {
+                                root.backConfirmed();
+                            }
+                        }
+                    }
+                }
+
+                // 保存
+                Rectangle {
+                    width: 28
+                    height: 28
+                    color: saveMouse.containsMouse ? theme.backgroundColor : "transparent"
+                    radius: 0
+                    Text {
+                        anchors.centerIn: parent
+                        text: "↓"
+                        font.pixelSize: 16
+                        color: theme.textColor
+                    }
+                    MouseArea {
+                        id: saveMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            if (document.filePath) {
+                                if (fileManager.writeFile(document.filePath, document.text)) {
+                                    document.setModified(false);
+                                } else {
+                                    saveErrorDialog.open();
+                                }
+                            } else {
+                                var path = fileManager.saveDialog();
+                                if (path) {
+                                    if (fileManager.writeFile(path, document.text)) {
+                                        document.setFilePath(path);
+                                        document.setModified(false);
+                                        recentFiles.add(path);
+                                    } else {
+                                        saveErrorDialog.open();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // テーマ切替
+                Rectangle {
+                    width: 28
+                    height: 28
+                    color: themeMouse.containsMouse ? theme.backgroundColor : "transparent"
+                    radius: 0
+                    Text {
+                        anchors.centerIn: parent
+                        text: theme.themeName === "Dark" ? "☀" : "☾"
+                        font.pixelSize: 16
+                        color: theme.textColor
+                    }
+                    MouseArea {
+                        id: themeMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            theme.applyTheme(theme.themeName === "Dark" ? "Light" : "Dark");
+                        }
+                    }
+                }
             }
         }
 
@@ -465,63 +555,7 @@ Item {
             }
         }
 
-        // ボタンバー
-        RowLayout {
-            Layout.fillWidth: true
-            height: 40
-            spacing: 8
 
-            Button {
-                text: qsTr("戻る")
-                font.family: "M PLUS 1"
-                font.weight: Font.Light
-                onClicked: {
-                    if (document.modified) {
-                        confirmDialog.open();
-                    } else {
-                        root.backConfirmed();
-                    }
-                }
-            }
-
-            Button {
-                text: qsTr("保存")
-                font.family: "M PLUS 1"
-                font.weight: Font.Light
-                onClicked: {
-                    if (document.filePath) {
-                        if (fileManager.writeFile(document.filePath, document.text)) {
-                            document.setModified(false);
-                        } else {
-                            saveErrorDialog.open();
-                        }
-                    } else {
-                        var path = fileManager.saveDialog();
-                        if (path) {
-                            if (fileManager.writeFile(path, document.text)) {
-                                document.setFilePath(path);
-                                document.setModified(false);
-                                recentFiles.add(path);
-                            } else {
-                                saveErrorDialog.open();
-                            }
-                        }
-                    }
-                }
-            }
-
-            Item { Layout.fillWidth: true }
-
-            // テーマ切替
-            Button {
-                text: theme.themeName === "Dark" ? qsTr("Light") : qsTr("Dark")
-                font.family: "M PLUS 1"
-                font.weight: Font.Light
-                onClicked: {
-                    theme.applyTheme(theme.themeName === "Dark" ? "Light" : "Dark");
-                }
-            }
-        }
     }
 
     Dialog {
