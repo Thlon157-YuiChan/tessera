@@ -35,6 +35,14 @@ void FileSystemModel::setRootPath(const QString &path)
 {
     QFileInfo info(path);
     QString dir = info.isDir() ? path : info.absolutePath();
+    QString currentRoot = m_model->rootPath();
+
+    // If the target directory is already within the current root's subtree,
+    // don't change the root path.
+    if (dir.startsWith(currentRoot + "/") || dir == currentRoot) {
+        return;
+    }
+
     if (m_model->rootPath() != dir) {
         m_model->setRootPath(dir);
         emit rootPathChanged();
