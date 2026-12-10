@@ -94,6 +94,7 @@ tessera/
 - **Window close**: `allowClose` flag prevents re-triggering close confirmation. Set it before calling `window.close()`.
 - **System decorations**: Frameless window now implemented (Phase 2a). Uses startSystemMove/startSystemResize.
 - **KDE TabButton**: KDE desktop style TabButton has issues with contentItem. Use custom tab bar implementation instead.
+- **QFileSystemModel roles**: `hasChildren` is NOT a role in QFileSystemModel. Use `isDirectory()` check or model method instead of `model.hasChildren` in QML.
 - **Theme extensibility**: To add a theme, add an entry to `m_themes` in `Theme::registerDefaultThemes()`. No other changes needed.
 
 ## Phase 2 Features (Implemented)
