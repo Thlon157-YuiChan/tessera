@@ -1,0 +1,58 @@
+#pragma once
+
+#include <QObject>
+#include <QVector>
+#include <QStringList>
+
+class Document;
+
+class TabManager : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QString text READ text WRITE setText NOTIFY textChanged)
+    Q_PROPERTY(QString filePath READ filePath WRITE setFilePath NOTIFY filePathChanged)
+    Q_PROPERTY(bool modified READ modified WRITE setModified NOTIFY modifiedChanged)
+    Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentIndexChanged)
+    Q_PROPERTY(int tabCount READ tabCount NOTIFY tabsChanged)
+    Q_PROPERTY(QStringList tabTitles READ tabTitles NOTIFY tabsChanged)
+
+public:
+    explicit TabManager(QObject *parent = nullptr);
+    ~TabManager();
+
+    QString text() const;
+    void setText(const QString &text);
+
+    QString filePath() const;
+    void setFilePath(const QString &path);
+
+    bool modified() const;
+    void setModified(bool modified);
+
+    int currentIndex() const;
+    void setCurrentIndex(int index);
+
+    int tabCount() const;
+    QStringList tabTitles() const;
+
+    Q_INVOKABLE void newTab();
+    Q_INVOKABLE void closeTab(int index);
+    Q_INVOKABLE void closeCurrentTab();
+    Q_INVOKABLE void clearCurrent();
+
+    Document *currentDocument() const;
+    Document *documentAt(int index) const;
+
+signals:
+    void textChanged();
+    void filePathChanged();
+    void modifiedChanged();
+    void currentIndexChanged();
+    void tabsChanged();
+
+private:
+    void connectDocument(Document *doc);
+    void disconnectDocument(Document *doc);
+    QVector<Document *> m_documents;
+    int m_currentIndex = -1;
+};

@@ -13,6 +13,7 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Quick Widgets Test)
 add_executable(tessera
     src/main.cpp
     src/Document.cpp
+    src/TabManager.cpp
     src/Theme.cpp
     src/FileManager.cpp
     src/RecentFiles.cpp
@@ -35,6 +36,7 @@ enable_testing()
 add_executable(test_document
     tests/test_document.cpp
     src/Document.cpp
+    src/TabManager.cpp
 )
 target_include_directories(test_document PRIVATE src)
 target_link_libraries(test_document PRIVATE Qt6::Core Qt6::Test)
