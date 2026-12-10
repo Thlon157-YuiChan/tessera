@@ -337,6 +337,7 @@ Item {
                 color: theme.surfaceColor
                 border.color: theme.borderColor
                 border.width: 1
+                clip: true
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -352,17 +353,23 @@ Item {
                         Layout.margins: 8
                     }
 
-                    TreeView {
-                        id: dirTree
+                    ScrollView {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+                        clip: true
+
+                    TreeView {
+                        id: dirTree
+                        width: parent.width
+                        height: parent.height
                         model: fileSystem.model
                         rootIndex: fileSystem.rootIndex()
                         clip: true
+                        reuseItems: false
 
                         delegate: Item {
                             id: treeDelegate
-                            implicitWidth: treeLabel.implicitWidth + 20
+                            implicitWidth: 220
                             implicitHeight: 24
 
                             required property int depth
@@ -417,6 +424,7 @@ Item {
                                 }
                             }
                         }
+                    }
                     }
                 }
             }
