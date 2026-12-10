@@ -204,10 +204,24 @@ ApplicationWindow {
                         document.setText(content);
                         document.setFilePath(path);
                         document.setModified(false);
+                        recentFiles.add(path);
                         stack.push(editorScreenComponent);
                     } else {
                         openErrorDialog.open();
                     }
+                }
+            }
+            onOpenRecentRequested: function(path) {
+                var content = fileManager.readFile(path);
+                if (fileManager.lastReadOk) {
+                    document.setText(content);
+                    document.setFilePath(path);
+                    document.setModified(false);
+                    recentFiles.add(path);
+                    stack.push(editorScreenComponent);
+                } else {
+                    recentFiles.remove(path);
+                    openErrorDialog.open();
                 }
             }
         }

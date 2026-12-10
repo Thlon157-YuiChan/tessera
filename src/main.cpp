@@ -5,6 +5,7 @@
 #include "Document.h"
 #include "Theme.h"
 #include "FileManager.h"
+#include "RecentFiles.h"
 
 int main(int argc, char *argv[])
 {
@@ -15,11 +16,13 @@ int main(int argc, char *argv[])
     Document document;
     Theme theme;
     FileManager fileManager;
+    RecentFiles recentFiles;
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("document", &document);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("fileManager", &fileManager);
+    engine.rootContext()->setContextProperty("recentFiles", &recentFiles);
 
     const QUrl url(QStringLiteral("qrc:/qml/main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,

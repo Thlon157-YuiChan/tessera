@@ -8,6 +8,7 @@ Item {
 
     signal newFileRequested()
     signal openFileRequested()
+    signal openRecentRequested(string path)
 
     Rectangle {
         anchors.fill: parent
@@ -42,17 +43,47 @@ Item {
                 onClicked: root.openFileRequested()
             }
             Tile {
+                label: qsTr("最近")
+                onClicked: recentDialog.open()
+            }
+            Tile {
                 label: qsTr("設定")
                 onClicked: settingsDialog.open()
             }
         }
     }
 
+    // Recent files dialog
     Dialog {
-        width: 320
-        height: 160
+        id: recentDialog
+        title: qsTr("最近開いたファイル")
+        width: 400
+        height: 300
+        standardButtons: Dialog.Close
+
+        ScrollView {
+            anchors.fill: parent
+            ListView {
+                model: recentFiles.files
+                delegate: ItemDelegate {
+                    width: parent ? parent.width : 380
+                    text: modelData
+                    font.family: "M PLUS 1"
+                    font.weight: Font.Light
+                    onClicked: {
+                        root.openRecentRequested(modelData);
+                        recentDialog.close();
+                    }
+                }
+            }
+        }
+    }
+
+    Dialog {
         id: settingsDialog
         title: qsTr("設定")
+        width: 320
+        height: 200
         standardButtons: Dialog.Close
         ColumnLayout {
             spacing: 12

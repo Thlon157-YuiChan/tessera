@@ -109,6 +109,7 @@ Item {
                             if (fileManager.writeFile(path, document.text)) {
                                 document.setFilePath(path);
                                 document.setModified(false);
+                                recentFiles.add(path);
                             } else {
                                 saveErrorDialog.open();
                             }
