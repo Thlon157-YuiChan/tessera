@@ -3,6 +3,7 @@
 #include <QDir>
 #include <QStandardPaths>
 #include <QModelIndex>
+#include <QFileInfo>
 
 FileSystemModel::FileSystemModel(QObject *parent)
     : QObject(parent)
@@ -20,4 +21,9 @@ QString FileSystemModel::homePath() const
 QModelIndex FileSystemModel::rootIndex() const
 {
     return m_model->index(m_model->rootPath());
+}
+
+bool FileSystemModel::isDirectory(const QString &path) const
+{
+    return QFileInfo(path).isDir();
 }

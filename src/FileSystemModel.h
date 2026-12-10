@@ -15,6 +15,7 @@ public:
 
     Q_INVOKABLE QString homePath() const;
     Q_INVOKABLE QModelIndex rootIndex() const;
+    Q_INVOKABLE bool isDirectory(const QString &path) const;
 
 private:
     QFileSystemModel *m_model;

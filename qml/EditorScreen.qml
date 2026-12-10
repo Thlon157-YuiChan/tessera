@@ -36,7 +36,7 @@ Item {
                 }
             }
         } else if (action === "new") {
-            document.clear();
+            document.clearCurrent();
         } else if (action === "search") {
             searchPanel.searchVisible = true;
             searchField.text = parts.slice(1).join(" ");
@@ -368,18 +368,16 @@ Item {
                             font.pixelSize: 12
 
                             onClicked: {
-                                if (!model.hasChildren) {
+                                var path = model.filePath;
+                                if (path && !fileSystem.isDirectory(path)) {
                                     // Open file
-                                    var path = model.filePath;
-                                    if (path) {
-                                        var content = fileManager.readFile(path);
-                                        if (fileManager.lastReadOk) {
-                                            document.newTab();
-                                            document.setText(content);
-                                            document.setFilePath(path);
-                                            document.setModified(false);
-                                            recentFiles.add(path);
-                                        }
+                                    var content = fileManager.readFile(path);
+                                    if (fileManager.lastReadOk) {
+                                        document.newTab();
+                                        document.setText(content);
+                                        document.setFilePath(path);
+                                        document.setModified(false);
+                                        recentFiles.add(path);
                                     }
                                 }
                             }
