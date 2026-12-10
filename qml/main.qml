@@ -168,6 +168,7 @@ ApplicationWindow {
                         document.setFilePath(path);
                         document.setModified(false);
                         recentFiles.add(path);
+                        fileSystem.setRootPath(path);
                     } else {
                         openErrorDialog.open();
                     }
@@ -181,6 +182,7 @@ ApplicationWindow {
                     document.setFilePath(path);
                     document.setModified(false);
                     recentFiles.add(path);
+                    fileSystem.setRootPath(path);
                 } else {
                     recentFiles.remove(path);
                     openErrorDialog.open();

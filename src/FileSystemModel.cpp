@@ -1,8 +1,6 @@
 #include "FileSystemModel.h"
 
 #include <QDir>
-#include <QStandardPaths>
-#include <QModelIndex>
 #include <QFileInfo>
 
 FileSystemModel::FileSystemModel(QObject *parent)
@@ -13,17 +11,32 @@ FileSystemModel::FileSystemModel(QObject *parent)
     m_model->setFilter(QDir::AllEntries | QDir::NoDotAndDotDot);
 }
 
-QString FileSystemModel::homePath() const
-{
-    return QDir::homePath();
-}
-
 QModelIndex FileSystemModel::rootIndex() const
 {
     return m_model->index(m_model->rootPath());
 }
 
+QString FileSystemModel::homePath() const
+{
+    return QDir::homePath();
+}
+
 bool FileSystemModel::isDirectory(const QString &path) const
 {
     return QFileInfo(path).isDir();
+}
+
+QString FileSystemModel::rootPath() const
+{
+    return m_model->rootPath();
+}
+
+void FileSystemModel::setRootPath(const QString &path)
+{
+    QFileInfo info(path);
+    QString dir = info.isDir() ? path : info.absolutePath();
+    if (m_model->rootPath() != dir) {
+        m_model->setRootPath(dir);
+        emit rootPathChanged();
+    }
 }

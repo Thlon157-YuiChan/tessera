@@ -463,7 +463,7 @@ Item {
                     spacing: 0
 
                     Text {
-                        text: fileSystem.homePath()
+                        text: fileSystem.rootPath
                         font.family: "M PLUS 1"
                         font.weight: Font.Light
                         font.pixelSize: 12
@@ -485,7 +485,7 @@ Item {
                         width: parent.width
                         height: parent.height
                         model: fileSystem.model
-                        rootIndex: fileSystem.rootIndex()
+                        rootIndex: fileSystem.rootIndex
                         clip: true
                         reuseItems: false
                         contentWidth: width
@@ -544,6 +544,7 @@ Item {
                                             document.setFilePath(path);
                                             document.setModified(false);
                                             recentFiles.add(path);
+                                            fileSystem.setRootPath(path);
                                         }
                                     }
                                 }
