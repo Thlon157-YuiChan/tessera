@@ -399,15 +399,21 @@ Item {
                 border.width: 1
                 clip: true
 
+                FontMetrics {
+                    id: fontMetrics
+                    font: textArea.font
+                }
+
                 property int lineCount: Math.max(1, document.text.split('\n').length)
+                property real lineHeight: fontMetrics.lineSpacing
 
                 Flickable {
                     id: gutterFlick
                     anchors.fill: parent
-                    contentHeight: lineGutter.lineCount * 20
+                    contentHeight: lineGutter.lineCount * lineGutter.lineHeight
                     clip: true
                     interactive: false
-                    contentY: textScrollView.contentItem.contentY
+                    contentY: textScrollView.contentItem ? textScrollView.contentItem.contentY : 0
 
                     Column {
                         width: parent.width
@@ -417,10 +423,10 @@ Item {
                             model: lineGutter.lineCount
                             Text {
                                 width: lineGutter.width
-                                height: 20
+                                height: lineGutter.lineHeight
                                 text: (index + 1).toString()
                                 font.family: "M PLUS 1 Code"
-                                font.pixelSize: 12
+                                font.pixelSize: 14
                                 color: theme.secondaryTextColor
                                 horizontalAlignment: Text.AlignRight
                                 verticalAlignment: Text.AlignVCenter
@@ -440,6 +446,7 @@ Item {
 
             TextArea {
                 id: textArea
+                wrapMode: TextEdit.NoWrap
                 font.family: "M PLUS 1 Code"
                 font.pixelSize: 14
                 color: theme.textColor
