@@ -399,39 +399,27 @@ Item {
                 border.width: 1
                 clip: true
 
-                FontMetrics {
-                    id: fontMetrics
-                    font: textArea.font
-                }
-
                 property int lineCount: Math.max(1, document.text.split('\n').length)
-                property real lineHeight: fontMetrics.lineSpacing
+                property real lineHeight: textArea.contentHeight / Math.max(1, lineCount)
 
-                Flickable {
-                    id: gutterFlick
-                    anchors.fill: parent
-                    contentHeight: lineGutter.lineCount * lineGutter.lineHeight
-                    clip: true
-                    interactive: false
-                    contentY: textScrollView.contentItem ? textScrollView.contentItem.contentY : 0
+                Column {
+                    id: gutterColumn
+                    width: parent.width
+                    y: textScrollView.contentItem ? -textScrollView.contentItem.contentY : 0
+                    spacing: 0
 
-                    Column {
-                        width: parent.width
-                        spacing: 0
-
-                        Repeater {
-                            model: lineGutter.lineCount
-                            Text {
-                                width: lineGutter.width
-                                height: lineGutter.lineHeight
-                                text: (index + 1).toString()
-                                font.family: "M PLUS 1 Code"
-                                font.pixelSize: 14
-                                color: theme.secondaryTextColor
-                                horizontalAlignment: Text.AlignRight
-                                verticalAlignment: Text.AlignVCenter
-                                rightPadding: 6
-                            }
+                    Repeater {
+                        model: lineGutter.lineCount
+                        Text {
+                            width: lineGutter.width
+                            height: lineGutter.lineHeight
+                            text: (index + 1).toString()
+                            font.family: "M PLUS 1 Code"
+                            font.pixelSize: 14
+                            color: theme.secondaryTextColor
+                            horizontalAlignment: Text.AlignRight
+                            verticalAlignment: Text.AlignVCenter
+                            rightPadding: 6
                         }
                     }
                 }
@@ -447,6 +435,8 @@ Item {
             TextArea {
                 id: textArea
                 wrapMode: TextEdit.NoWrap
+                topPadding: 0
+                bottomPadding: 0
                 font.family: "M PLUS 1 Code"
                 font.pixelSize: 14
                 color: theme.textColor
