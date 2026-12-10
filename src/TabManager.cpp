@@ -170,8 +170,14 @@ void TabManager::clearCurrent()
 void TabManager::connectDocument(Document *doc)
 {
     connect(doc, &Document::textChanged, this, &TabManager::textChanged);
-    connect(doc, &Document::filePathChanged, this, &TabManager::filePathChanged);
-    connect(doc, &Document::modifiedChanged, this, &TabManager::modifiedChanged);
+    connect(doc, &Document::filePathChanged, this, [this]() {
+        emit filePathChanged();
+        emit tabsChanged();
+    });
+    connect(doc, &Document::modifiedChanged, this, [this]() {
+        emit modifiedChanged();
+        emit tabsChanged();
+    });
 }
 
 void TabManager::disconnectDocument(Document *doc)
