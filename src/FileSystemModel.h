@@ -26,4 +26,5 @@ signals:
 
 private:
     QFileSystemModel *m_model;
+    bool m_hasOpenedFile = false;
 };
