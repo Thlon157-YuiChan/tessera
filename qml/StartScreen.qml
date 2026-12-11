@@ -29,104 +29,111 @@ Item {
             color: theme.textColor
         }
 
-        // Horizontal scrollable tile area
+        // Horizontal scrollable tile area - column-based layout
         Flickable {
             id: tileFlick
             Layout.fillWidth: true
             Layout.fillHeight: true
-            contentWidth: tileGrid.implicitWidth
-            contentHeight: tileGrid.implicitHeight
+            contentWidth: tileRow.implicitWidth
+            contentHeight: tileRow.implicitHeight
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
 
-            GridLayout {
-                id: tileGrid
-                columns: 4
-                rowSpacing: 8
-                columnSpacing: 8
-
-                // Base tile unit: 100x100
-                // 1:1 = 100x100, 1:2 = 100x200 (tall), 2:2 = 200x200 (big square)
+            Row {
+                id: tileRow
+                spacing: 8
 
                 // Column 1: large square + small square
-                Tile {
-                    label: qsTr("新規作成")
-                    icon: "note_add"
-                    tileColor: theme.tileColor1
-                    Layout.preferredWidth: 200
-                    Layout.preferredHeight: 200
-                    Layout.rowSpan: 2
-                    Layout.columnSpan: 2
-                    onClicked: root.newFileRequested()
+                Column {
+                    spacing: 8
+
+                    Tile {
+                        label: qsTr("新規作成")
+                        icon: "note_add"
+                        tileColor: theme.tileColor1
+                        width: 200
+                        height: 200
+                        onClicked: root.newFileRequested()
+                    }
+
+                    Tile {
+                        label: qsTr("Light")
+                        icon: "wb_sunny"
+                        tileColor: theme.tileColor1
+                        width: 200
+                        height: 100
+                        onClicked: theme.applyTheme("Light")
+                    }
                 }
 
-                Tile {
-                    label: qsTr("開く")
-                    icon: "folder_open"
-                    tileColor: theme.tileColor2
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 200
-                    Layout.rowSpan: 2
-                    Layout.columnSpan: 1
-                    onClicked: root.openFileRequested()
+                // Column 2: tall + small + small
+                Column {
+                    spacing: 8
+
+                    Tile {
+                        label: qsTr("開く")
+                        icon: "folder_open"
+                        tileColor: theme.tileColor2
+                        width: 100
+                        height: 200
+                        onClicked: root.openFileRequested()
+                    }
+
+                    Tile {
+                        label: qsTr("Dark")
+                        icon: "brightness_2"
+                        tileColor: theme.tileColor2
+                        width: 100
+                        height: 100
+                        onClicked: theme.applyTheme("Dark")
+                    }
                 }
 
-                Tile {
-                    label: qsTr("フォルダ")
-                    icon: "folder"
-                    tileColor: theme.tileColor3
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 200
-                    Layout.rowSpan: 2
-                    Layout.columnSpan: 1
-                    onClicked: root.openDirectoryRequested()
+                // Column 3: tall + small + small
+                Column {
+                    spacing: 8
+
+                    Tile {
+                        label: qsTr("フォルダ")
+                        icon: "folder"
+                        tileColor: theme.tileColor3
+                        width: 100
+                        height: 200
+                        onClicked: root.openDirectoryRequested()
+                    }
+
+                    Tile {
+                        label: qsTr("最近")
+                        icon: "history"
+                        tileColor: theme.tileColor4
+                        width: 100
+                        height: 100
+                        onClicked: recentDialog.open()
+                    }
                 }
 
-                Tile {
-                    label: qsTr("最近")
-                    icon: "history"
-                    tileColor: theme.tileColor4
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 100
-                    onClicked: recentDialog.open()
-                }
+                // Column 4: small + small + tall
+                Column {
+                    spacing: 8
 
-                Tile {
-                    label: qsTr("設定")
-                    icon: "settings"
-                    tileColor: theme.accentColor
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 100
-                    onClicked: settingsDialog.open()
-                }
+                    Tile {
+                        label: qsTr("設定")
+                        icon: "settings"
+                        tileColor: theme.accentColor
+                        width: 100
+                        height: 100
+                        onClicked: settingsDialog.open()
+                    }
 
-                Tile {
-                    label: qsTr("Tessera")
-                    icon: "edit"
-                    tileColor: theme.surfaceColor
-                    Layout.preferredWidth: 200
-                    Layout.preferredHeight: 100
-                    Layout.columnSpan: 2
-                    onClicked: { }
-                }
-
-                Tile {
-                    label: qsTr("Light")
-                    icon: "wb_sunny"
-                    tileColor: theme.tileColor1
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 100
-                    onClicked: theme.applyTheme("Light")
-                }
-
-                Tile {
-                    label: qsTr("Dark")
-                    icon: "brightness_2"
-                    tileColor: theme.tileColor2
-                    Layout.preferredWidth: 100
-                    Layout.preferredHeight: 100
-                    onClicked: theme.applyTheme("Dark")
+                    Tile {
+                        label: qsTr("Tessera")
+                        icon: "edit"
+                        tileColor: theme.surfaceColor
+                        width: 100
+                        height: 200
+                        onClicked: { }
+                    }
                 }
             }
         }
