@@ -13,6 +13,7 @@ ApplicationWindow {
     color: theme.backgroundColor
 
     property bool allowClose: false
+    property bool closeAllInProgress: false
 
     onClosing: function(close) {
         if (allowClose)
@@ -44,11 +45,27 @@ ApplicationWindow {
     Shortcut {
         sequence: "Ctrl+Q"
         onActivated: {
-            // Close all tabs except Home
-            for (var i = document.tabCount - 1; i > 0; i--) {
-                document.closeTab(i);
-            }
+            closeAllInProgress = true;
+            closeNextTab();
+        }
+    }
+
+    function closeNextTab() {
+        // Find the last non-home tab
+        if (document.tabCount <= 1) {
+            closeAllInProgress = false;
             document.currentIndex = 0;
+            return;
+        }
+        var idx = document.tabCount - 1;
+        document.currentIndex = idx;
+        if (document.modified) {
+            tabCloseDialog.tabIndex = idx;
+            tabCloseDialog.open();
+        } else {
+            document.closeTab(idx);
+            // Continue closing
+            Qt.callLater(closeNextTab);
         }
     }
 
@@ -218,7 +235,14 @@ ApplicationWindow {
             font.family: "M PLUS 1"
             font.weight: Font.Light
         }
-        onAccepted: document.closeTab(tabCloseDialog.tabIndex)
+        onAccepted: {
+            document.closeTab(tabCloseDialog.tabIndex);
+            if (closeAllInProgress)
+                Qt.callLater(closeNextTab);
+        }
+        onRejected: {
+            closeAllInProgress = false;
+        }
     }
 
     Component {
