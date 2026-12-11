@@ -38,7 +38,7 @@ Rectangle {
         text: root.label
         font.family: "M PLUS 1"
         font.weight: Font.Light
-        font.pixelSize: 11
+        font.pixelSize: Math.max(8, Math.min(parent.width, parent.height) * 0.12)
         color: "#FFFFFF"
         opacity: 0.9
     }
