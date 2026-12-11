@@ -40,8 +40,8 @@ Item {
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
 
-            property real scaleFactor: Math.min(height / 316, 2.0)
-            property real baseUnit: 100 * Math.max(0.5, scaleFactor)
+            property real scaleFactor: height / 308
+            property real baseUnit: 100 * Math.max(0.3, scaleFactor)
 
             Row {
                 id: tileRow
