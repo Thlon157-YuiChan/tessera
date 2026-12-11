@@ -435,6 +435,7 @@ Item {
             TextArea {
                 id: textArea
                 wrapMode: TextEdit.NoWrap
+                selectByMouse: true
                 topPadding: 0
                 bottomPadding: 0
                 font.family: "M PLUS 1 Code"
