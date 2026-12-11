@@ -117,13 +117,13 @@ QStringList TabManager::tabTitles() const
     return titles;
 }
 
-void TabManager::newTab()
+void TabManager::newTab(bool directoryMode)
 {
-    setDirectoryMode(false);
     Document *doc = new Document(this);
     connectDocument(doc);
     m_documents.append(doc);
     m_currentIndex = m_documents.size() - 1;
+    setDirectoryMode(directoryMode);
     emit tabsChanged();
     emit currentIndexChanged();
     emit textChanged();

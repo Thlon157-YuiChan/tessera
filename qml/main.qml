@@ -270,8 +270,7 @@ ApplicationWindow {
             onOpenDirectoryRequested: {
                 var dir = fileManager.openDirectoryDialog();
                 if (dir) {
-                    document.newTab();
-                    document.setDirectoryMode(true);
+                    document.newTab(true);
                     fileSystem.setRootPath(dir);
                 }
             }

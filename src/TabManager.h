@@ -38,12 +38,12 @@ public:
     QStringList tabTitles() const;
     bool isHomeTab() const;
 
-    Q_INVOKABLE void newTab();
+    Q_INVOKABLE void newTab(bool directoryMode = false);
     Q_INVOKABLE void closeTab(int index);
     Q_INVOKABLE void closeCurrentTab();
     Q_INVOKABLE void clearCurrent();
     bool directoryMode() const;
-    void setDirectoryMode(bool mode);
+    Q_INVOKABLE void setDirectoryMode(bool mode);
 
     Document *currentDocument() const;
     Document *documentAt(int index) const;
