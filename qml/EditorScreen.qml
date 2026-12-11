@@ -394,6 +394,7 @@ Item {
                 id: lineGutter
                 Layout.preferredWidth: 40
                 Layout.fillHeight: true
+                enabled: false
                 color: theme.surfaceColor
                 border.color: theme.borderColor
                 border.width: 1
@@ -431,6 +432,10 @@ Item {
                 Layout.fillHeight: true
                 clip: true
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                Component.onCompleted: {
+                    if (contentItem)
+                        contentItem.interactive = false;
+                }
 
             TextArea {
                 id: textArea
