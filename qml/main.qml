@@ -23,6 +23,33 @@ ApplicationWindow {
         }
     }
 
+    // Keyboard shortcuts
+    Shortcut {
+        sequence: "Ctrl+T"
+        onActivated: document.newTab()
+    }
+
+    Shortcut {
+        sequence: "Ctrl+W"
+        onActivated: {
+            if (document.modified) {
+                tabCloseDialog.tabIndex = document.currentIndex;
+                tabCloseDialog.open();
+            } else {
+                document.closeCurrentTab();
+            }
+        }
+    }
+
+    Shortcut {
+        sequence: "Ctrl+Q"
+        onActivated: {
+            // Close all tabs
+            window.allowClose = true;
+            window.close();
+        }
+    }
+
     // Title bar
     TitleBar {
         id: titleBar
