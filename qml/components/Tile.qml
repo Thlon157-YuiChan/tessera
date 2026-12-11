@@ -19,12 +19,12 @@ Rectangle {
         ColorAnimation { duration: 100; easing.type: Easing.OutQuad }
     }
 
-    // Icon (center) - PowerlineSymbols font
+    // Icon (center) - Material Icons font
     Text {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: -8
         text: root.icon
-        font.family: "PowerlineSymbols"
+        font.family: "Material Icons"
         font.pixelSize: 32
         color: "#FFFFFF"
     }

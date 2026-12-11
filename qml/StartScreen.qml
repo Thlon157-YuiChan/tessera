@@ -40,7 +40,7 @@ Item {
             // Row 1: Large tiles
             Tile {
                 label: qsTr("新規作成")
-                icon: "\ue0a0"
+                icon: "note_add"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 2
                 Layout.rowSpan: 2
@@ -51,7 +51,7 @@ Item {
 
             Tile {
                 label: qsTr("開く")
-                icon: "\ue0a2"
+                icon: "folder_open"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -62,7 +62,7 @@ Item {
 
             Tile {
                 label: qsTr("フォルダ")
-                icon: "\ue0a3"
+                icon: "folder"
                 tileColor: theme.tileColor3
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -74,7 +74,7 @@ Item {
             // Row 2: Medium tiles
             Tile {
                 label: qsTr("最近")
-                icon: "\ue0a1"
+                icon: "history"
                 tileColor: theme.tileColor4
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -85,7 +85,7 @@ Item {
 
             Tile {
                 label: qsTr("設定")
-                icon: "\ue0b0"
+                icon: "settings"
                 tileColor: theme.accentColor
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -97,7 +97,7 @@ Item {
             // Row 3: Wide tiles
             Tile {
                 label: qsTr("Tessera")
-                icon: "\ue0a0"
+                icon: "note_add"
                 tileColor: theme.surfaceColor
                 Layout.columnSpan: 4
                 Layout.rowSpan: 1
@@ -108,7 +108,7 @@ Item {
 
             Tile {
                 label: qsTr("Light")
-                icon: "\ue0b0"
+                icon: "wb_sunny"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1
@@ -119,7 +119,7 @@ Item {
 
             Tile {
                 label: qsTr("Dark")
-                icon: "\ue0b2"
+                icon: "brightness_2"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1
