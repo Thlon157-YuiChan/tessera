@@ -9,8 +9,8 @@ Rectangle {
 
     signal clicked()
 
-    width: 160
-    height: 120
+    implicitWidth: 150
+    implicitHeight: 71
     color: mouseArea.containsMouse ? Qt.lighter(tileColor, 1.2) : tileColor
     radius: 0
 

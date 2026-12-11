@@ -16,49 +16,108 @@ Item {
         color: theme.backgroundColor
     }
 
+    // Windows 8 style: left-aligned title + grid of vibrant tiles
     ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 24
+        anchors.fill: parent
+        anchors.margins: 40
+        spacing: 20
 
         Text {
             text: "Tessera"
             font.family: "M PLUS 1"
             font.weight: Font.Light
-            font.pixelSize: 48
+            font.pixelSize: 42
             color: theme.textColor
-            Layout.alignment: Qt.AlignHCenter
         }
 
         GridLayout {
-            columns: 3
-            rowSpacing: 16
-            columnSpacing: 16
-            Layout.alignment: Qt.AlignHCenter
+            columns: 6
+            rowSpacing: 8
+            columnSpacing: 8
+            Layout.fillWidth: true
+            Layout.fillHeight: true
 
+            // Row 1: Large tiles
             Tile {
                 label: qsTr("新規作成")
                 tileColor: theme.tileColor1
+                Layout.columnSpan: 2
+                Layout.rowSpan: 2
+                Layout.preferredWidth: 150
+                Layout.preferredHeight: 150
                 onClicked: root.newFileRequested()
             }
+
             Tile {
                 label: qsTr("開く")
                 tileColor: theme.tileColor2
+                Layout.columnSpan: 2
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 150
+                Layout.preferredHeight: 71
                 onClicked: root.openFileRequested()
             }
+
             Tile {
                 label: qsTr("フォルダ")
-                tileColor: theme.tileColor4
+                tileColor: theme.tileColor3
+                Layout.columnSpan: 2
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 150
+                Layout.preferredHeight: 71
                 onClicked: root.openDirectoryRequested()
             }
+
+            // Row 2: Medium tiles
             Tile {
                 label: qsTr("最近")
-                tileColor: theme.tileColor3
+                tileColor: theme.tileColor4
+                Layout.columnSpan: 2
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 150
+                Layout.preferredHeight: 71
                 onClicked: recentDialog.open()
             }
+
             Tile {
                 label: qsTr("設定")
-                tileColor: theme.tileColor4
+                tileColor: theme.accentColor
+                Layout.columnSpan: 2
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 150
+                Layout.preferredHeight: 71
                 onClicked: settingsDialog.open()
+            }
+
+            // Row 3: Wide tiles
+            Tile {
+                label: qsTr("Tessera Editor")
+                tileColor: theme.surfaceColor
+                Layout.columnSpan: 4
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 308
+                Layout.preferredHeight: 71
+                onClicked: { }
+            }
+
+            Tile {
+                label: qsTr("Light")
+                tileColor: theme.tileColor1
+                Layout.columnSpan: 1
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 71
+                Layout.preferredHeight: 71
+                onClicked: theme.applyTheme("Light")
+            }
+
+            Tile {
+                label: qsTr("Dark")
+                tileColor: theme.tileColor2
+                Layout.columnSpan: 1
+                Layout.rowSpan: 1
+                Layout.preferredWidth: 71
+                Layout.preferredHeight: 71
+                onClicked: theme.applyTheme("Dark")
             }
         }
     }
