@@ -13,6 +13,7 @@ struct ThemePalette {
     QColor surfaceColor;
     QColor borderColor;
     QColor secondaryTextColor;
+    QColor titleBarColor;
     QColor tileColor1;
     QColor tileColor2;
     QColor tileColor3;
@@ -32,6 +33,7 @@ class Theme : public QObject
     Q_PROPERTY(QColor surfaceColor READ surfaceColor NOTIFY themeChanged)
     Q_PROPERTY(QColor borderColor READ borderColor NOTIFY themeChanged)
     Q_PROPERTY(QColor secondaryTextColor READ secondaryTextColor NOTIFY themeChanged)
+    Q_PROPERTY(QColor titleBarColor READ titleBarColor NOTIFY themeChanged)
     Q_PROPERTY(QColor tileColor1 READ tileColor1 NOTIFY themeChanged)
     Q_PROPERTY(QColor tileColor2 READ tileColor2 NOTIFY themeChanged)
     Q_PROPERTY(QColor tileColor3 READ tileColor3 NOTIFY themeChanged)
@@ -50,6 +52,7 @@ public:
     QColor surfaceColor() const;
     QColor borderColor() const;
     QColor secondaryTextColor() const;
+    QColor titleBarColor() const;
     QColor tileColor1() const;
     QColor tileColor2() const;
     QColor tileColor3() const;

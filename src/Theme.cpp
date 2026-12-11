@@ -14,6 +14,7 @@ QColor Theme::accentColor() const { return m_current.accentColor; }
 QColor Theme::surfaceColor() const { return m_current.surfaceColor; }
 QColor Theme::borderColor() const { return m_current.borderColor; }
 QColor Theme::secondaryTextColor() const { return m_current.secondaryTextColor; }
+QColor Theme::titleBarColor() const { return m_current.titleBarColor; }
 QColor Theme::tileColor1() const { return m_current.tileColor1; }
 QColor Theme::tileColor2() const { return m_current.tileColor2; }
 QColor Theme::tileColor3() const { return m_current.tileColor3; }
@@ -46,6 +47,7 @@ void Theme::registerDefaultThemes()
     dark.surfaceColor = QColor("#2D2D2D");
     dark.borderColor = QColor("#3C3C3C");
     dark.secondaryTextColor = QColor("#A0A0A0");
+    dark.titleBarColor = QColor("#141414");
     dark.tileColor1 = QColor("#00BCF2");   // cyan
     dark.tileColor2 = QColor("#FF8C00");   // orange
     dark.tileColor3 = QColor("#7FBA00");   // green
@@ -63,6 +65,7 @@ void Theme::registerDefaultThemes()
     light.surfaceColor = QColor("#F2F2F2");
     light.borderColor = QColor("#D0D0D0");
     light.secondaryTextColor = QColor("#606060");
+    light.titleBarColor = QColor("#E8E8E8");
     light.tileColor1 = QColor("#00BCF2");
     light.tileColor2 = QColor("#FF8C00");
     light.tileColor3 = QColor("#7FBA00");

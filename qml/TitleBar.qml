@@ -9,7 +9,7 @@ Rectangle {
     property Window window: null
 
     height: 36
-    color: theme.surfaceColor
+    color: theme.titleBarColor
 
     // Drag area (empty space)
     MouseArea {
