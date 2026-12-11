@@ -178,7 +178,8 @@ Item {
                     radius: 0
                     Text {
                         anchors.centerIn: parent
-                        text: "←"
+                        text: "\ue0b2"
+                        font.family: "PowerlineSymbols"
                         font.pixelSize: 16
                         color: theme.textColor
                     }
@@ -204,7 +205,8 @@ Item {
                     radius: 0
                     Text {
                         anchors.centerIn: parent
-                        text: "↓"
+                        text: "\ue0b0"
+                        font.family: "PowerlineSymbols"
                         font.pixelSize: 16
                         color: theme.textColor
                     }
@@ -243,7 +245,8 @@ Item {
                     radius: 0
                     Text {
                         anchors.centerIn: parent
-                        text: theme.themeName === "Dark" ? "☀" : "☾"
+                        text: theme.themeName === "Dark" ? "\ue0b0" : "\ue0b2"
+                        font.family: "PowerlineSymbols"
                         font.pixelSize: 16
                         color: theme.textColor
                     }

@@ -40,7 +40,7 @@ Item {
             // Row 1: Large tiles
             Tile {
                 label: qsTr("新規作成")
-                icon: "📄"
+                icon: "\ue0a0"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 2
                 Layout.rowSpan: 2
@@ -51,7 +51,7 @@ Item {
 
             Tile {
                 label: qsTr("開く")
-                icon: "📂"
+                icon: "\ue0a2"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -62,7 +62,7 @@ Item {
 
             Tile {
                 label: qsTr("フォルダ")
-                icon: "📁"
+                icon: "\ue0a3"
                 tileColor: theme.tileColor3
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -74,7 +74,7 @@ Item {
             // Row 2: Medium tiles
             Tile {
                 label: qsTr("最近")
-                icon: "🕐"
+                icon: "\ue0a1"
                 tileColor: theme.tileColor4
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -85,7 +85,7 @@ Item {
 
             Tile {
                 label: qsTr("設定")
-                icon: "⚙"
+                icon: "\ue0b0"
                 tileColor: theme.accentColor
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -97,7 +97,7 @@ Item {
             // Row 3: Wide tiles
             Tile {
                 label: qsTr("Tessera")
-                icon: "✏"
+                icon: "\ue0a0"
                 tileColor: theme.surfaceColor
                 Layout.columnSpan: 4
                 Layout.rowSpan: 1
@@ -108,7 +108,7 @@ Item {
 
             Tile {
                 label: qsTr("Light")
-                icon: "☀"
+                icon: "\ue0b0"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1
@@ -119,7 +119,7 @@ Item {
 
             Tile {
                 label: qsTr("Dark")
-                icon: "☾"
+                icon: "\ue0b2"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1
