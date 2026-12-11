@@ -38,7 +38,33 @@ Item {
             contentHeight: tileRow.implicitHeight
             clip: true
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+            onContentXChanged: { showTimer.restart(); hScrollBar.opacity = 1; }
+            onMovementStarted: { showTimer.stop(); hScrollBar.opacity = 1; }
+            onMovementEnded: { showTimer.restart(); }
+            ScrollBar.horizontal: ScrollBar {
+                id: hScrollBar
+                policy: ScrollBar.AsNeeded
+                interactive: true
+                opacity: 0
+                Behavior on opacity { NumberAnimation { duration: 300 } }
+
+                // Show on scroll or mouse hover
+                onPositionChanged: { showTimer.restart(); opacity = 1; }
+                onSizeChanged: { showTimer.restart(); opacity = 1; }
+
+                Timer {
+                    id: showTimer
+                    interval: 1500
+                    onTriggered: hScrollBar.opacity = 0
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onEntered: { showTimer.stop(); hScrollBar.opacity = 1; }
+                    onExited: { showTimer.restart(); }
+                }
+            }
 
             property real scaleFactor: height / 308
             property real baseUnit: 100 * Math.max(0.3, scaleFactor)
