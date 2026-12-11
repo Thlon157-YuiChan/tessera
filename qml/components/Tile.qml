@@ -19,13 +19,13 @@ Rectangle {
         ColorAnimation { duration: 100; easing.type: Easing.OutQuad }
     }
 
-    // Icon (center) - Material Icons font
+    // Icon (center) - scales with tile
     Text {
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -8
+        anchors.verticalCenterOffset: -Math.max(4, parent.height * 0.1)
         text: root.icon
         font.family: "Material Icons"
-        font.pixelSize: 32
+        font.pixelSize: Math.max(16, Math.min(parent.width, parent.height) * 0.4)
         color: "#FFFFFF"
     }
 
