@@ -584,12 +584,15 @@ Item {
                             MouseArea {
                                 anchors.fill: parent
                                 onClicked: {
+                                    // Single click: expand/collapse directories
                                     if (hasChildren) {
                                         if (expanded)
                                             dirTree.collapse(index);
                                         else
                                             dirTree.expand(index);
                                     }
+                                }
+                                onDoubleClicked: {
                                     var path = model.filePath;
                                     if (path && !fileSystem.isDirectory(path)) {
                                         if (fileManager.isBinaryFile(path)) {
