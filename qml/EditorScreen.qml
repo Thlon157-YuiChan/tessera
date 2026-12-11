@@ -466,6 +466,21 @@ Item {
                         document.setModified(true);
                     }
                 }
+
+                Keys.onPressed: function(event) {
+                    if (event.key === Qt.Key_PageUp) {
+                        // Scroll up by one page
+                        var newY = Math.max(0, textScrollView.contentItem.contentY - textScrollView.height);
+                        textScrollView.contentItem.contentY = newY;
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_PageDown) {
+                        // Scroll down by one page
+                        var maxY = Math.max(0, textScrollView.contentItem.contentHeight - textScrollView.height);
+                        var newY2 = Math.min(maxY, textScrollView.contentItem.contentY + textScrollView.height);
+                        textScrollView.contentItem.contentY = newY2;
+                        event.accepted = true;
+                    }
+                }
                 Connections {
                     target: document
                     function onFilePathChanged() {
