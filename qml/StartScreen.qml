@@ -40,20 +40,23 @@ Item {
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
 
+            property real scaleFactor: Math.min(width / 432, height / 316, 2.0)
+            property real baseUnit: 100 * Math.max(0.5, scaleFactor)
+
             Row {
                 id: tileRow
-                spacing: 8
+                spacing: tileFlick.baseUnit * 0.08
 
                 // Column 1: large square + small square
                 Column {
-                    spacing: 8
+                    spacing: tileFlick.baseUnit * 0.08
 
                     Tile {
                         label: qsTr("新規作成")
                         icon: "note_add"
                         tileColor: theme.tileColor1
-                        width: 200
-                        height: 200
+                        width: tileFlick.baseUnit * 2
+                        height: tileFlick.baseUnit * 2
                         onClicked: root.newFileRequested()
                     }
 
@@ -61,22 +64,22 @@ Item {
                         label: qsTr("Light")
                         icon: "wb_sunny"
                         tileColor: theme.tileColor1
-                        width: 200
-                        height: 100
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit
                         onClicked: theme.applyTheme("Light")
                     }
                 }
 
                 // Column 2: tall + small + small
                 Column {
-                    spacing: 8
+                    spacing: tileFlick.baseUnit * 0.08
 
                     Tile {
                         label: qsTr("開く")
                         icon: "folder_open"
                         tileColor: theme.tileColor2
-                        width: 100
-                        height: 200
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit * 2
                         onClicked: root.openFileRequested()
                     }
 
@@ -84,22 +87,22 @@ Item {
                         label: qsTr("Dark")
                         icon: "brightness_2"
                         tileColor: theme.tileColor2
-                        width: 100
-                        height: 100
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit
                         onClicked: theme.applyTheme("Dark")
                     }
                 }
 
                 // Column 3: tall + small + small
                 Column {
-                    spacing: 8
+                    spacing: tileFlick.baseUnit * 0.08
 
                     Tile {
                         label: qsTr("フォルダ")
                         icon: "folder"
                         tileColor: theme.tileColor3
-                        width: 100
-                        height: 200
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit * 2
                         onClicked: root.openDirectoryRequested()
                     }
 
@@ -107,22 +110,22 @@ Item {
                         label: qsTr("最近")
                         icon: "history"
                         tileColor: theme.tileColor4
-                        width: 100
-                        height: 100
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit
                         onClicked: recentDialog.open()
                     }
                 }
 
                 // Column 4: small + small + tall
                 Column {
-                    spacing: 8
+                    spacing: tileFlick.baseUnit * 0.08
 
                     Tile {
                         label: qsTr("設定")
                         icon: "settings"
                         tileColor: theme.accentColor
-                        width: 100
-                        height: 100
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit
                         onClicked: settingsDialog.open()
                     }
 
@@ -130,8 +133,8 @@ Item {
                         label: qsTr("Tessera")
                         icon: "edit"
                         tileColor: theme.surfaceColor
-                        width: 100
-                        height: 200
+                        width: tileFlick.baseUnit
+                        height: tileFlick.baseUnit * 2
                         onClicked: { }
                     }
                 }
