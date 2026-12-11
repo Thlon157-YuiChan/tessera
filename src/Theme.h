@@ -41,6 +41,7 @@ class Theme : public QObject
     Q_PROPERTY(QColor successColor READ successColor NOTIFY themeChanged)
     Q_PROPERTY(QColor warningColor READ warningColor NOTIFY themeChanged)
     Q_PROPERTY(QColor errorColor READ errorColor NOTIFY themeChanged)
+    Q_PROPERTY(QString tilePalette READ tilePalette NOTIFY tilePaletteChanged)
 
 public:
     explicit Theme(QObject *parent = nullptr);
@@ -60,16 +61,21 @@ public:
     QColor successColor() const;
     QColor warningColor() const;
     QColor errorColor() const;
+    QString tilePalette() const;
+    Q_INVOKABLE void applyTilePalette(const QString &name);
+    Q_INVOKABLE QStringList availableTilePalettes() const;
 
     Q_INVOKABLE void applyTheme(const QString &name);
     Q_INVOKABLE QStringList availableThemes() const;
 
 signals:
     void themeChanged();
+    void tilePaletteChanged();
 
 private:
     void registerDefaultThemes();
     ThemePalette m_current;
     QString m_currentName;
     QMap<QString, ThemePalette> m_themes;
+    QString m_tilePalette;
 };

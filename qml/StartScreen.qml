@@ -178,6 +178,28 @@ Item {
                     onClicked: theme.applyTheme("Light")
                 }
             }
+
+            Text {
+                text: qsTr("タイルパレット")
+                font.family: "M PLUS 1"
+                font.weight: Font.Light
+                font.pixelSize: 14
+                color: theme.textColor
+            }
+
+            RowLayout {
+                spacing: 4
+                Repeater {
+                    model: theme.availableTilePalettes()
+                    Button {
+                        text: modelData
+                        font.family: "M PLUS 1"
+                        font.weight: Font.Light
+                        font.pixelSize: 11
+                        onClicked: theme.applyTilePalette(modelData)
+                    }
+                }
+            }
         }
     }
 }
