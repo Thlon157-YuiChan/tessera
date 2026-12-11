@@ -40,6 +40,7 @@ Item {
             // Row 1: Large tiles
             Tile {
                 label: qsTr("新規作成")
+                icon: "📄"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 2
                 Layout.rowSpan: 2
@@ -50,6 +51,7 @@ Item {
 
             Tile {
                 label: qsTr("開く")
+                icon: "📂"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -60,6 +62,7 @@ Item {
 
             Tile {
                 label: qsTr("フォルダ")
+                icon: "📁"
                 tileColor: theme.tileColor3
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -71,6 +74,7 @@ Item {
             // Row 2: Medium tiles
             Tile {
                 label: qsTr("最近")
+                icon: "🕐"
                 tileColor: theme.tileColor4
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -81,6 +85,7 @@ Item {
 
             Tile {
                 label: qsTr("設定")
+                icon: "⚙"
                 tileColor: theme.accentColor
                 Layout.columnSpan: 2
                 Layout.rowSpan: 1
@@ -91,7 +96,8 @@ Item {
 
             // Row 3: Wide tiles
             Tile {
-                label: qsTr("Tessera Editor")
+                label: qsTr("Tessera")
+                icon: "✏"
                 tileColor: theme.surfaceColor
                 Layout.columnSpan: 4
                 Layout.rowSpan: 1
@@ -102,6 +108,7 @@ Item {
 
             Tile {
                 label: qsTr("Light")
+                icon: "☀"
                 tileColor: theme.tileColor1
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1
@@ -112,6 +119,7 @@ Item {
 
             Tile {
                 label: qsTr("Dark")
+                icon: "☾"
                 tileColor: theme.tileColor2
                 Layout.columnSpan: 1
                 Layout.rowSpan: 1

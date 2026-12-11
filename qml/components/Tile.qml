@@ -5,6 +5,7 @@ Rectangle {
     id: root
 
     property string label: ""
+    property string icon: ""
     property color tileColor: theme.tileColor1
 
     signal clicked()
@@ -18,13 +19,27 @@ Rectangle {
         ColorAnimation { duration: 100; easing.type: Easing.OutQuad }
     }
 
+    // Icon (center)
     Text {
         anchors.centerIn: parent
+        anchors.verticalCenterOffset: -8
+        text: root.icon
+        font.pixelSize: 32
+        color: "#FFFFFF"
+    }
+
+    // Label (bottom-right, small)
+    Text {
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 8
+        anchors.bottomMargin: 6
         text: root.label
         font.family: "M PLUS 1"
         font.weight: Font.Light
-        font.pixelSize: 20
+        font.pixelSize: 11
         color: "#FFFFFF"
+        opacity: 0.9
     }
 
     MouseArea {
