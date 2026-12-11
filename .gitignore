@@ -1,2 +1,21 @@
+# Build
 build/
+*.o
+*.moc
+*.qrc.depends
+
+# Qt Creator
+*.user
+*.user.*
+*.autosave
+
+# Crush
 .crush/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
