@@ -5,14 +5,13 @@ Rectangle {
     id: root
 
     property string label: ""
+    property color tileColor: theme.tileColor1
 
     signal clicked()
 
     width: 160
     height: 120
-    color: mouseArea.containsMouse ? theme.surfaceColor : theme.backgroundColor
-    border.color: theme.borderColor
-    border.width: 1
+    color: mouseArea.containsMouse ? Qt.lighter(tileColor, 1.2) : tileColor
     radius: 0
 
     Behavior on color {
@@ -25,7 +24,7 @@ Rectangle {
         font.family: "M PLUS 1"
         font.weight: Font.Light
         font.pixelSize: 20
-        color: theme.textColor
+        color: "#FFFFFF"
     }
 
     MouseArea {

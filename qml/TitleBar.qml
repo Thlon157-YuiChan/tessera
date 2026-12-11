@@ -43,8 +43,8 @@ Rectangle {
                 width: Math.min(tabLabel.implicitWidth + 28, 180)
                 height: 32
                 anchors.verticalCenter: parent.verticalCenter
-                color: document.currentIndex === index ? theme.backgroundColor : "transparent"
-                border.color: document.currentIndex === index ? theme.borderColor : "transparent"
+                color: document.currentIndex === index ? theme.accentColor : "transparent"
+                border.color: document.currentIndex === index ? theme.accentColor : "transparent"
                 border.width: 1
                 radius: 0
 
@@ -58,7 +58,7 @@ Rectangle {
                         font.family: "M PLUS 1"
                         font.weight: Font.Light
                         font.pixelSize: 12
-                        color: theme.textColor
+                        color: document.currentIndex === index ? "#FFFFFF" : theme.textColor
                         elide: Text.ElideRight
                         width: Math.min(implicitWidth, 140)
                     }

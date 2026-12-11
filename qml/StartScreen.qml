@@ -36,18 +36,22 @@ Item {
 
             Tile {
                 label: qsTr("新規作成")
+                tileColor: theme.tileColor1
                 onClicked: root.newFileRequested()
             }
             Tile {
                 label: qsTr("開く")
+                tileColor: theme.tileColor2
                 onClicked: root.openFileRequested()
             }
             Tile {
                 label: qsTr("最近")
+                tileColor: theme.tileColor3
                 onClicked: recentDialog.open()
             }
             Tile {
                 label: qsTr("設定")
+                tileColor: theme.tileColor4
                 onClicked: settingsDialog.open()
             }
         }
