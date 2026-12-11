@@ -46,6 +46,11 @@ Item {
             findNext();
         } else if (action === "close") {
             commandBar.commandVisible = false;
+        } else if (action === "cd" || action === "opendir") {
+            var dir = fileManager.openDirectoryDialog();
+            if (dir) {
+                fileSystem.setRootPath(dir);
+            }
         }
         commandField.text = "";
         commandBar.commandVisible = false;
@@ -521,6 +526,31 @@ Item {
                         Layout.margins: 8
                         elide: Text.ElideRight
                         wrapMode: Text.NoWrap
+                    }
+
+                    Rectangle {
+                        width: 24
+                        height: 24
+                        color: openDirMouse.containsMouse ? theme.backgroundColor : "transparent"
+                        radius: 0
+                        Layout.alignment: Qt.AlignVCenter
+                        Layout.rightMargin: 4
+                        Text {
+                            anchors.centerIn: parent
+                            text: "📂"
+                            font.pixelSize: 12
+                        }
+                        MouseArea {
+                            id: openDirMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: {
+                                var dir = fileManager.openDirectoryDialog();
+                                if (dir) {
+                                    fileSystem.setRootPath(dir);
+                                }
+                            }
+                        }
                     }
 
                     ScrollView {

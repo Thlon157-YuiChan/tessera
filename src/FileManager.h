@@ -14,6 +14,7 @@ public:
     Q_INVOKABLE bool writeFile(const QString &path, const QString &content);
 
     Q_INVOKABLE QString openDialog();
+    Q_INVOKABLE QString openDirectoryDialog();
     Q_INVOKABLE QString saveDialog(const QString &defaultName = QString());
 
     bool lastReadOk() const { return m_lastReadOk; }

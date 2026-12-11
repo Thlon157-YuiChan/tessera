@@ -44,6 +44,11 @@ QString FileManager::openDialog()
     return QFileDialog::getOpenFileName(nullptr, QObject::tr("Open File"));
 }
 
+QString FileManager::openDirectoryDialog()
+{
+    return QFileDialog::getExistingDirectory(nullptr, QObject::tr("Open Directory"));
+}
+
 QString FileManager::saveDialog(const QString &defaultName)
 {
     return QFileDialog::getSaveFileName(nullptr, QObject::tr("Save File"), defaultName);
