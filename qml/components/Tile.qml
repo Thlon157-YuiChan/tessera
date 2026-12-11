@@ -22,7 +22,7 @@ Rectangle {
     // Icon (center) - scales with tile
     Text {
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -Math.max(4, parent.height * 0.1)
+        anchors.verticalCenterOffset: 0
         text: root.icon
         font.family: "Material Icons"
         font.pixelSize: Math.max(16, Math.min(parent.width, parent.height) * 0.4)
