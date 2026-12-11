@@ -12,6 +12,7 @@ public:
 
     Q_INVOKABLE QString readFile(const QString &path);
     Q_INVOKABLE bool writeFile(const QString &path, const QString &content);
+    Q_INVOKABLE bool isBinaryFile(const QString &path);
 
     Q_INVOKABLE QString openDialog();
     Q_INVOKABLE QString openDirectoryDialog();

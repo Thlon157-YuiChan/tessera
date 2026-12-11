@@ -2,6 +2,7 @@
 
 #include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QTextStream>
 
 FileManager::FileManager(QObject *parent)
@@ -37,6 +38,31 @@ bool FileManager::writeFile(const QString &path, const QString &content)
     out << content;
     file.close();
     return true;
+}
+
+bool FileManager::isBinaryFile(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    // Read first 8KB and check for null bytes or invalid UTF-8
+    QByteArray data = file.read(8192);
+    file.close();
+    if (data.isEmpty())
+        return false;
+    // Check for null bytes
+    if (data.contains('\0'))
+        return true;
+    // Check for high percentage of non-printable characters
+    int nonPrintable = 0;
+    for (char c : data) {
+        unsigned char uc = static_cast<unsigned char>(c);
+        if (uc < 32 && uc != '\n' && uc != '\r' && uc != '\t' && uc != '\f')
+            nonPrintable++;
+        else if (uc == 127)
+            nonPrintable++;
+    }
+    return (nonPrintable * 100 / data.size()) > 30;
 }
 
 QString FileManager::openDialog()

@@ -224,6 +224,20 @@ ApplicationWindow {
     }
 
     Dialog {
+        id: binaryWarningDialog
+        title: qsTr("バイナリファイル")
+        width: 320
+        height: 160
+        standardButtons: Dialog.Ok
+        Label {
+            text: qsTr("このファイルはバイナリファイルの可能性があります。テキストとして開きますか？")
+            font.family: "M PLUS 1"
+            font.weight: Font.Light
+            wrapMode: Text.WordWrap
+        }
+    }
+
+    Dialog {
         id: tabCloseDialog
         property int tabIndex: -1
         title: qsTr("未保存の変更")
@@ -254,6 +268,10 @@ ApplicationWindow {
             onOpenFileRequested: {
                 var path = fileManager.openDialog();
                 if (path) {
+                    if (fileManager.isBinaryFile(path)) {
+                        binaryWarningDialog.open();
+                        return;
+                    }
                     var content = fileManager.readFile(path);
                     if (fileManager.lastReadOk) {
                         document.newTab();
@@ -275,6 +293,10 @@ ApplicationWindow {
                 }
             }
             onOpenRecentRequested: function(path) {
+                if (fileManager.isBinaryFile(path)) {
+                    binaryWarningDialog.open();
+                    return;
+                }
                 var content = fileManager.readFile(path);
                 if (fileManager.lastReadOk) {
                     document.newTab();

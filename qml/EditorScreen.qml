@@ -592,6 +592,10 @@ Item {
                                     }
                                     var path = model.filePath;
                                     if (path && !fileSystem.isDirectory(path)) {
+                                        if (fileManager.isBinaryFile(path)) {
+                                            binaryWarningDialog.open();
+                                            return;
+                                        }
                                         var content = fileManager.readFile(path);
                                         if (fileManager.lastReadOk) {
                                             document.newTab();
@@ -626,6 +630,20 @@ Item {
             font.weight: Font.Light
         }
         onAccepted: root.backConfirmed()
+    }
+
+    Dialog {
+        id: binaryWarningDialog
+        title: qsTr("バイナリファイル")
+        width: 320
+        height: 160
+        standardButtons: Dialog.Ok
+        Label {
+            text: qsTr("このファイルはバイナリファイルの可能性があります。")
+            font.family: "M PLUS 1"
+            font.weight: Font.Light
+            wrapMode: Text.WordWrap
+        }
     }
 
     Dialog {
