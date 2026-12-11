@@ -42,6 +42,7 @@ public:
     Q_INVOKABLE void closeTab(int index);
     Q_INVOKABLE void closeCurrentTab();
     Q_INVOKABLE void clearCurrent();
+    Q_INVOKABLE int findTabByPath(const QString &path) const;
     bool directoryMode() const;
     Q_INVOKABLE void setDirectoryMode(bool mode);
 

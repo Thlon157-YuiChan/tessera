@@ -583,6 +583,12 @@ Item {
                                             binaryWarningDialog.open();
                                             return;
                                         }
+                                        var existingIdx = document.findTabByPath(path);
+                                        if (existingIdx >= 0) {
+                                            document.currentIndex = existingIdx;
+                                            fileSystem.setRootPath(path);
+                                            return;
+                                        }
                                         var content = fileManager.readFile(path);
                                         if (fileManager.lastReadOk) {
                                             document.newTab();

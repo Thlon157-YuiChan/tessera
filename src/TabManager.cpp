@@ -168,6 +168,18 @@ void TabManager::clearCurrent()
         doc->clear();
 }
 
+int TabManager::findTabByPath(const QString &path) const
+{
+    if (path.isEmpty())
+        return -1;
+    for (int i = 1; i < m_documents.size(); i++) {  // skip home tab (0)
+        Document *doc = m_documents[i];
+        if (doc && doc->filePath() == path)
+            return i;
+    }
+    return -1;
+}
+
 bool TabManager::directoryMode() const
 {
     return m_directoryMode;
