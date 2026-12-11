@@ -16,7 +16,6 @@ Item {
         color: theme.backgroundColor
     }
 
-    // Windows 8 style: left-aligned title + grid of vibrant tiles
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 40
@@ -30,119 +29,105 @@ Item {
             color: theme.textColor
         }
 
-        GridLayout {
-            columns: 6
-            rowSpacing: 8
-            columnSpacing: 8
+        // Horizontal scrollable tile area
+        Flickable {
+            id: tileFlick
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.alignment: Qt.AlignCenter
+            contentWidth: tileGrid.implicitWidth
+            contentHeight: tileGrid.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
 
-            // Row 1: Large tiles
-            Tile {
-                label: qsTr("新規作成")
-                icon: "note_add"
-                tileColor: theme.tileColor1
-                Layout.columnSpan: 2
-                Layout.rowSpan: 2
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 60
-                Layout.minimumHeight: 60
-                onClicked: root.newFileRequested()
-            }
+            GridLayout {
+                id: tileGrid
+                columns: 4
+                rowSpacing: 8
+                columnSpacing: 8
 
-            Tile {
-                label: qsTr("開く")
-                icon: "folder_open"
-                tileColor: theme.tileColor2
-                Layout.columnSpan: 2
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 60
-                Layout.minimumHeight: 40
-                onClicked: root.openFileRequested()
-            }
+                // Base tile unit: 100x100
+                // 1:1 = 100x100, 1:2 = 100x200 (tall), 2:2 = 200x200 (big square)
 
-            Tile {
-                label: qsTr("フォルダ")
-                icon: "folder"
-                tileColor: theme.tileColor3
-                Layout.columnSpan: 2
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 60
-                Layout.minimumHeight: 40
-                onClicked: root.openDirectoryRequested()
-            }
+                // Column 1: large square + small square
+                Tile {
+                    label: qsTr("新規作成")
+                    icon: "note_add"
+                    tileColor: theme.tileColor1
+                    Layout.preferredWidth: 200
+                    Layout.preferredHeight: 200
+                    Layout.rowSpan: 2
+                    Layout.columnSpan: 2
+                    onClicked: root.newFileRequested()
+                }
 
-            // Row 2: Medium tiles
-            Tile {
-                label: qsTr("最近")
-                icon: "history"
-                tileColor: theme.tileColor4
-                Layout.columnSpan: 2
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 60
-                Layout.minimumHeight: 40
-                onClicked: recentDialog.open()
-            }
+                Tile {
+                    label: qsTr("開く")
+                    icon: "folder_open"
+                    tileColor: theme.tileColor2
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 200
+                    Layout.rowSpan: 2
+                    Layout.columnSpan: 1
+                    onClicked: root.openFileRequested()
+                }
 
-            Tile {
-                label: qsTr("設定")
-                icon: "settings"
-                tileColor: theme.accentColor
-                Layout.columnSpan: 2
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 60
-                Layout.minimumHeight: 40
-                onClicked: settingsDialog.open()
-            }
+                Tile {
+                    label: qsTr("フォルダ")
+                    icon: "folder"
+                    tileColor: theme.tileColor3
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 200
+                    Layout.rowSpan: 2
+                    Layout.columnSpan: 1
+                    onClicked: root.openDirectoryRequested()
+                }
 
-            // Row 3: Wide tiles
-            Tile {
-                label: qsTr("Tessera")
-                icon: "note_add"
-                tileColor: theme.surfaceColor
-                Layout.columnSpan: 4
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 120
-                Layout.minimumHeight: 40
-                onClicked: { }
-            }
+                Tile {
+                    label: qsTr("最近")
+                    icon: "history"
+                    tileColor: theme.tileColor4
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 100
+                    onClicked: recentDialog.open()
+                }
 
-            Tile {
-                label: qsTr("Light")
-                icon: "wb_sunny"
-                tileColor: theme.tileColor1
-                Layout.columnSpan: 1
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 40
-                Layout.minimumHeight: 40
-                onClicked: theme.applyTheme("Light")
-            }
+                Tile {
+                    label: qsTr("設定")
+                    icon: "settings"
+                    tileColor: theme.accentColor
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 100
+                    onClicked: settingsDialog.open()
+                }
 
-            Tile {
-                label: qsTr("Dark")
-                icon: "brightness_2"
-                tileColor: theme.tileColor2
-                Layout.columnSpan: 1
-                Layout.rowSpan: 1
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumWidth: 40
-                Layout.minimumHeight: 40
-                onClicked: theme.applyTheme("Dark")
+                Tile {
+                    label: qsTr("Tessera")
+                    icon: "edit"
+                    tileColor: theme.surfaceColor
+                    Layout.preferredWidth: 200
+                    Layout.preferredHeight: 100
+                    Layout.columnSpan: 2
+                    onClicked: { }
+                }
+
+                Tile {
+                    label: qsTr("Light")
+                    icon: "wb_sunny"
+                    tileColor: theme.tileColor1
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 100
+                    onClicked: theme.applyTheme("Light")
+                }
+
+                Tile {
+                    label: qsTr("Dark")
+                    icon: "brightness_2"
+                    tileColor: theme.tileColor2
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: 100
+                    onClicked: theme.applyTheme("Dark")
+                }
             }
         }
     }
@@ -203,7 +188,6 @@ Item {
                     onClicked: theme.applyTheme("Light")
                 }
             }
-
             Text {
                 text: qsTr("タイルパレット")
                 font.family: "M PLUS 1"
@@ -211,7 +195,6 @@ Item {
                 font.pixelSize: 14
                 color: theme.textColor
             }
-
             RowLayout {
                 spacing: 4
                 Repeater {
