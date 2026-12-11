@@ -353,45 +353,6 @@ Item {
             }
         }
 
-        // コマンドバー（下部、Ctrl+/ で出現）
-        Rectangle {
-            id: commandBar
-            Layout.fillWidth: true
-            height: commandVisible ? 40 : 0
-            visible: commandVisible
-            color: theme.surfaceColor
-            clip: true
-
-            property bool commandVisible: false
-
-            Behavior on height {
-                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.margins: 8
-                spacing: 8
-
-                Text {
-                    text: ">"
-                    font.family: "M PLUS 1 Code"
-                    font.pixelSize: 14
-                    color: theme.accentColor
-                }
-
-                TextField {
-                    id: commandField
-                    Layout.fillWidth: true
-                    placeholderText: qsTr("コマンドを入力...")
-                    font.family: "M PLUS 1 Code"
-                    font.pixelSize: 12
-                    onAccepted: executeCommand(text)
-                    Keys.onEscapePressed: commandBar.commandVisible = false
-                }
-            }
-        }
-
         // テキスト編集領域 + ディレクトリツリー
         RowLayout {
             Layout.fillWidth: true
@@ -683,5 +644,46 @@ Item {
             font.family: "M PLUS 1"
             font.weight: Font.Light
         }
+        // コマンドバー（下部、Ctrl+/ で出現）
+        Rectangle {
+            id: commandBar
+            z: 1
+            Layout.fillWidth: true
+            height: commandVisible ? 40 : 0
+            visible: commandVisible
+            color: theme.surfaceColor
+            clip: true
+
+            property bool commandVisible: false
+
+            Behavior on height {
+                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+            }
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 8
+                spacing: 8
+
+                Text {
+                    text: ">"
+                    font.family: "M PLUS 1 Code"
+                    font.pixelSize: 14
+                    color: theme.accentColor
+                }
+
+                TextField {
+                    id: commandField
+                    Layout.fillWidth: true
+                    placeholderText: qsTr("コマンドを入力...")
+                    font.family: "M PLUS 1 Code"
+                    font.pixelSize: 12
+                    onAccepted: executeCommand(text)
+                    Keys.onEscapePressed: commandBar.commandVisible = false
+                }
+            }
+        }
+
+
     }
 }
