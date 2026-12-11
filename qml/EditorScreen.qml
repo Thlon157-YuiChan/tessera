@@ -9,7 +9,7 @@ Item {
     signal backConfirmed()
 
     property int explorerWidth: 220
-    property bool explorerVisible: document.filePath !== ""
+    property bool explorerVisible: document.filePath !== "" || document.directoryMode
 
     Shortcut {
         sequence: "Ctrl+/"
@@ -49,6 +49,7 @@ Item {
         } else if (action === "cd" || action === "opendir") {
             var dir = fileManager.openDirectoryDialog();
             if (dir) {
+                document.setDirectoryMode(true);
                 fileSystem.setRootPath(dir);
             }
         }
@@ -526,31 +527,6 @@ Item {
                         Layout.margins: 8
                         elide: Text.ElideRight
                         wrapMode: Text.NoWrap
-                    }
-
-                    Rectangle {
-                        width: 24
-                        height: 24
-                        color: openDirMouse.containsMouse ? theme.backgroundColor : "transparent"
-                        radius: 0
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.rightMargin: 4
-                        Text {
-                            anchors.centerIn: parent
-                            text: "📂"
-                            font.pixelSize: 12
-                        }
-                        MouseArea {
-                            id: openDirMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                var dir = fileManager.openDirectoryDialog();
-                                if (dir) {
-                                    fileSystem.setRootPath(dir);
-                                }
-                            }
-                        }
                     }
 
                     ScrollView {

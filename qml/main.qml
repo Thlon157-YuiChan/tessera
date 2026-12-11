@@ -267,6 +267,14 @@ ApplicationWindow {
                     }
                 }
             }
+            onOpenDirectoryRequested: {
+                var dir = fileManager.openDirectoryDialog();
+                if (dir) {
+                    document.newTab();
+                    document.setDirectoryMode(true);
+                    fileSystem.setRootPath(dir);
+                }
+            }
             onOpenRecentRequested: function(path) {
                 var content = fileManager.readFile(path);
                 if (fileManager.lastReadOk) {

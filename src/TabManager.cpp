@@ -119,6 +119,7 @@ QStringList TabManager::tabTitles() const
 
 void TabManager::newTab()
 {
+    setDirectoryMode(false);
     Document *doc = new Document(this);
     connectDocument(doc);
     m_documents.append(doc);
@@ -165,6 +166,19 @@ void TabManager::clearCurrent()
     Document *doc = currentDocument();
     if (doc)
         doc->clear();
+}
+
+bool TabManager::directoryMode() const
+{
+    return m_directoryMode;
+}
+
+void TabManager::setDirectoryMode(bool mode)
+{
+    if (m_directoryMode != mode) {
+        m_directoryMode = mode;
+        emit directoryModeChanged();
+    }
 }
 
 void TabManager::connectDocument(Document *doc)

@@ -8,6 +8,7 @@ Item {
 
     signal newFileRequested()
     signal openFileRequested()
+    signal openDirectoryRequested()
     signal openRecentRequested(string path)
 
     Rectangle {
@@ -43,6 +44,11 @@ Item {
                 label: qsTr("開く")
                 tileColor: theme.tileColor2
                 onClicked: root.openFileRequested()
+            }
+            Tile {
+                label: qsTr("フォルダ")
+                tileColor: theme.tileColor4
+                onClicked: root.openDirectoryRequested()
             }
             Tile {
                 label: qsTr("最近")
