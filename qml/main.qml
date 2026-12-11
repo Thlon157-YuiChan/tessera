@@ -206,6 +206,21 @@ ApplicationWindow {
         }
     }
 
+    Dialog {
+        id: tabCloseDialog
+        property int tabIndex: -1
+        title: qsTr("未保存の変更")
+        width: 320
+        height: 160
+        standardButtons: Dialog.Yes | Dialog.No
+        Label {
+            text: qsTr("未保存の変更があります。破棄して閉じますか？")
+            font.family: "M PLUS 1"
+            font.weight: Font.Light
+        }
+        onAccepted: document.closeTab(tabCloseDialog.tabIndex)
+    }
+
     Component {
         id: startScreenComponent
         StartScreen {
