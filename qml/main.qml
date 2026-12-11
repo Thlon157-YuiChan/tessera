@@ -44,9 +44,36 @@ ApplicationWindow {
     Shortcut {
         sequence: "Ctrl+Q"
         onActivated: {
-            // Close all tabs
-            window.allowClose = true;
-            window.close();
+            // Close all tabs except Home
+            for (var i = document.tabCount - 1; i > 0; i--) {
+                document.closeTab(i);
+            }
+            document.currentIndex = 0;
+        }
+    }
+
+    Shortcut {
+        sequence: "Ctrl+Tab"
+        onActivated: {
+            if (document.tabCount > 1) {
+                document.currentIndex = (document.currentIndex + 1) % document.tabCount;
+            }
+        }
+    }
+
+    Shortcut {
+        sequence: "Ctrl+Shift+Tab"
+        onActivated: {
+            if (document.tabCount > 1) {
+                document.currentIndex = (document.currentIndex - 1 + document.tabCount) % document.tabCount;
+            }
+        }
+    }
+
+    Shortcut {
+        sequence: "Ctrl+H"
+        onActivated: {
+            document.currentIndex = 0;
         }
     }
 
