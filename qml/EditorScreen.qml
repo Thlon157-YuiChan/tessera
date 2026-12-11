@@ -468,7 +468,12 @@ Item {
                 }
 
                 Keys.onPressed: function(event) {
-                    if (event.key === Qt.Key_PageUp) {
+                    if (event.key === Qt.Key_Slash && (event.modifiers & Qt.ControlModifier)) {
+                        commandBar.commandVisible = !commandBar.commandVisible;
+                        if (commandBar.commandVisible)
+                            commandField.forceActiveFocus();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_PageUp) {
                         // Scroll up by one page
                         var newY = Math.max(0, textScrollView.contentItem.contentY - textScrollView.height);
                         textScrollView.contentItem.contentY = newY;
