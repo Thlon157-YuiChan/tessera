@@ -18,8 +18,8 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 40
-        spacing: 20
+        anchors.margins: 20
+        spacing: 12
 
         Text {
             text: "Tessera"
@@ -45,11 +45,11 @@ Item {
 
             Row {
                 id: tileRow
-                spacing: tileFlick.baseUnit * 0.08
+                spacing: tileFlick.baseUnit * 0.04
 
                 // Column 1: large square + small square
                 Column {
-                    spacing: tileFlick.baseUnit * 0.08
+                    spacing: tileFlick.baseUnit * 0.04
 
                     Tile {
                         label: qsTr("新規作成")
@@ -72,7 +72,7 @@ Item {
 
                 // Column 2: tall + small + small
                 Column {
-                    spacing: tileFlick.baseUnit * 0.08
+                    spacing: tileFlick.baseUnit * 0.04
 
                     Tile {
                         label: qsTr("開く")
@@ -95,7 +95,7 @@ Item {
 
                 // Column 3: tall + small + small
                 Column {
-                    spacing: tileFlick.baseUnit * 0.08
+                    spacing: tileFlick.baseUnit * 0.04
 
                     Tile {
                         label: qsTr("フォルダ")
@@ -118,7 +118,7 @@ Item {
 
                 // Column 4: small + small + tall
                 Column {
-                    spacing: tileFlick.baseUnit * 0.08
+                    spacing: tileFlick.baseUnit * 0.04
 
                     Tile {
                         label: qsTr("設定")
